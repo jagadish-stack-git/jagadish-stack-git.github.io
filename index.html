@@ -4,243 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jagadish Reddy · Epic BI Developer</title>
-<meta name="description" content="Jagadish Reddy, Senior Epic BI Developer. Work samples and case studies in Epic Clarity, Caboodle, Cogito, Power BI, Python and ETL for revenue cycle, clinical and patient-access analytics.">
+<meta name="description" content="Jagadish Reddy, Senior Epic BI Developer. Interactive healthcare analytics: revenue-cycle scorecard, patient-access explorer, a live FHIR lakehouse, Clarity query tuning, quality-measure SQL. Epic Clarity, Caboodle, Cogito, Power BI, Python.">
 <meta property="og:title" content="Jagadish Reddy · Epic BI Developer">
-<meta property="og:description" content="Work samples and case studies: Epic Clarity, Caboodle, Cogito, Power BI, Python, ETL. Revenue cycle, clinical, patient access.">
+<meta property="og:description" content="Interactive healthcare analytics work: revenue cycle, patient access, FHIR, Clarity SQL. Epic Clarity, Caboodle, Cogito, Power BI, Python.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e8'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%237a1f2b'%3EJR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23166534'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EJR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
+<a class="skip" href="#rcm">Skip to the dashboards</a>
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#"><span class="mono">JR</span> Jagadish Reddy</a>
+    <a class="brand" href="#top"><span class="mark">JR</span>Jagadish Reddy</a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#rcm">Revenue cycle</a><a href="#access">Patient access</a><a href="#carelake">FHIR lake</a><a href="#tuning">Clarity tuning</a><a href="#measures">Measures</a><a href="#experience">Experience</a>
     </nav>
+    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
 
-<main>
-  <!-- ================= hero ================= -->
+<main id="top">
+  <!-- ============ hero ============ -->
   <section class="hero wrap">
-    <p class="eyebrow">Senior Epic BI Developer · healthcare analytics · Zephyrhills, Florida · remote</p>
-    <h1>Epic data, turned into reports that revenue-cycle, clinical and patient-access teams run their week on.</h1>
-    <p class="lead">Nearly five years across a consultancy, a health plan and a hospital system. Clarity and Caboodle SQL, Reporting Workbench, Radar and SlicerDicer, Power BI on top, Python reconciliation underneath, and the judgement to know which of those a request actually needs.</p>
-    <ul class="numbers">
-      <li><b>12 → 5 min</b><span>average runtime of 9 heavy Clarity queries after tuning</span></li>
-      <li><b>6</b><span>manual Excel reports retired for Radar and Power BI</span></li>
-      <li><b>32 + 17</b><span>Reporting Workbench reports and Clarity extracts built</span></li>
-      <li><b>24</b><span>production reports validated through Epic upgrades</span></li>
-    </ul>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Senior Epic BI Developer · healthcare analytics · Zephyrhills, Florida · remote</p>
+        <h1>I build the reports revenue-cycle, clinical and patient-access teams run their week on.</h1>
+        <p class="lead">Epic Clarity, Caboodle and Cogito SQL. Reporting Workbench, Radar and SlicerDicer in Epic; Power BI on top; Python reconciliation underneath. Nearly five years across a consultancy, a health plan and a hospital system. Below are working dashboards you can filter, built on synthetic data shaped like the real thing.</p>
+        <p class="cta"><a class="btn" href="#rcm">Open the dashboards</a><a class="btn ghost" href="mailto:jagadishreddy0099@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></p>
+      </div>
+      <ul class="impact">
+        <li><b>12 → 5<small>min</small></b><span>average runtime of nine heavy Clarity queries after tuning</span></li>
+        <li><b>6</b><span>manual Excel reports retired for Radar and Power BI</span></li>
+        <li><b>32 + 17</b><span>Reporting Workbench reports and Clarity extracts built</span></li>
+        <li><b>24</b><span>production reports validated through Epic upgrades</span></li>
+      </ul>
+    </div>
     <div class="live" id="live"><span class="pulse" aria-hidden="true"></span><span id="live-text">checking the live project…</span></div>
   </section>
 
-  <!-- ================= work ================= -->
-  <section id="work" class="wrap block">
-    <div class="head"><h2>Work</h2><p>Hands-on projects on synthetic healthcare data, kept apart from employment so nothing here is mistaken for client or production work.</p></div>
-
-    <article class="featured">
-      <a class="shot" href="https://jagadish-stack-git.github.io/carelake/" rel="noopener" aria-label="Open the carelake status page">
-        <img src="img/carelake.webp" width="1200" height="630" alt="carelake status page: a FHIR lakehouse that forgets who you are before it remembers anything else; patients, encounters, results, diagnoses, rejected rows and dbt tests" loading="eager" decoding="async">
-      </a>
-      <div class="featured-text">
-        <p class="kicker">Live · rebuilt weekly</p>
-        <h3><a href="https://jagadish-stack-git.github.io/carelake/" rel="noopener">carelake</a></h3>
-        <p class="stack">FHIR R4 · JSON Schema · HIPAA Safe Harbor · dbt · DuckDB · Azure ADLS Gen2 · GitHub Actions</p>
-        <p>Synthea patients arrive as FHIR R4 bundles. JSON Schema decides what passes the door, all eighteen Safe Harbor identifier classes are scrubbed before a curated layer exists, and dbt builds a Kimball star that answers which chronic conditions co-occur and where the diabetes care gaps are, by age bracket and payer class. A scheduled run regenerates a cohort every week; the page reads the lake's own feed.</p>
-        <dl class="facts">
-          <div><dt>patients</dt><dd id="f-patients">–</dd></div>
-          <div><dt>rejected at the door</dt><dd id="f-rejects">–</dd></div>
-          <div><dt>still unique after scrubbing</dt><dd id="f-unique">–</dd></div>
-          <div><dt>dbt tests</dt><dd id="f-tests">–</dd></div>
-        </dl>
-        <p class="links"><a href="https://jagadish-stack-git.github.io/carelake/" rel="noopener">Status page</a><a href="https://github.com/jagadish-stack-git/carelake" rel="noopener">Source and README</a></p>
-      </div>
-    </article>
-
-    <div class="cards">
-      <article class="card">
-        <svg class="diagram" viewBox="0 0 340 120" role="img" aria-label="Synthea to S3 to Databricks Auto Loader, bronze, silver, gold, analytics">
-          <g class="box"><rect x="4" y="44" width="52" height="32" rx="4"/><text x="30" y="64">Synthea</text></g>
-          <path class="arrow" d="M58 60h14"/>
-          <g class="box"><rect x="74" y="44" width="40" height="32" rx="4"/><text x="94" y="64">S3</text></g>
-          <path class="arrow" d="M116 60h14"/>
-          <g class="box hi"><rect x="132" y="30" width="78" height="60" rx="4"/><text x="171" y="52">Databricks</text><text x="171" y="68" class="small">Auto Loader</text></g>
-          <path class="arrow" d="M212 60h14"/>
-          <g class="box"><rect x="228" y="8" width="54" height="26" rx="4"/><text x="255" y="25">bronze</text></g>
-          <g class="box"><rect x="228" y="47" width="54" height="26" rx="4"/><text x="255" y="64">silver</text></g>
-          <g class="box"><rect x="228" y="86" width="54" height="26" rx="4"/><text x="255" y="103">gold</text></g>
-          <path class="arrow" d="M255 34v13M255 73v13"/>
-          <path class="arrow" d="M284 99h14"/>
-          <g class="box"><rect x="300" y="86" width="38" height="26" rx="4"/><text x="319" y="103" class="small">KPIs</text></g>
-        </svg>
-        <h3>Healthcare lakehouse</h3>
-        <p class="stack">Databricks · AWS S3 · PySpark · Spark SQL · Unity Catalog</p>
-        <p>A medallion lakehouse on Synthea EHR and FHIR data. Patient, encounter and account structures; PySpark transformations and Spark SQL; data-quality checks; 30-day readmission, ED revisit, denial-rate and A/R-day calculations, governed in Unity Catalog.</p>
-      </article>
-
-      <article class="card">
-        <svg class="diagram" viewBox="0 0 340 120" role="img" aria-label="S3 to Azure Data Factory with retries to Snowflake, with pandas checks before publish">
-          <g class="box"><rect x="4" y="44" width="48" height="32" rx="4"/><text x="28" y="64">S3</text></g>
-          <path class="arrow" d="M54 60h14"/>
-          <g class="box hi"><rect x="70" y="30" width="92" height="60" rx="4"/><text x="116" y="52">Data Factory</text><text x="116" y="68" class="small">params · retries · alerts</text></g>
-          <path class="arrow" d="M164 60h14"/>
-          <g class="box"><rect x="180" y="44" width="66" height="32" rx="4"/><text x="213" y="64">Snowflake</text></g>
-          <path class="arrow" d="M248 60h14"/>
-          <g class="box"><rect x="264" y="30" width="72" height="60" rx="4" stroke-dasharray="4 3"/><text x="300" y="50" class="small">pandas checks</text><text x="300" y="64" class="small">rows · dupes · nulls</text><text x="300" y="78" class="small">then publish</text></g>
-        </svg>
-        <h3>Cloud healthcare data pipeline</h3>
-        <p class="stack">AWS S3 · Azure Data Factory · Snowflake · Python</p>
-        <p>A parameterized Data Factory pipeline that ingests synthetic healthcare data from S3 into Snowflake on a schedule, with retries and failure handling. Encounters and claims modelled as star-schema reporting tables; pandas row-count, duplicate and null-key checks gate every publish.</p>
-      </article>
-
-      <article class="card">
-        <svg class="diagram" viewBox="0 0 340 120" role="img" aria-label="FHIR bundles parsed with Python into SQL Server, dbt staging and marts with tests, HbA1c measure, Power BI">
-          <g class="box"><rect x="4" y="44" width="56" height="32" rx="4"/><text x="32" y="64">FHIR R4</text></g>
-          <path class="arrow" d="M62 60h14"/>
-          <g class="box"><rect x="78" y="44" width="56" height="32" rx="4"/><text x="106" y="64">Python</text></g>
-          <path class="arrow" d="M136 60h14"/>
-          <g class="box"><rect x="152" y="44" width="62" height="32" rx="4"/><text x="183" y="64">SQL Server</text></g>
-          <path class="arrow" d="M216 60h14"/>
-          <g class="box hi"><rect x="232" y="30" width="56" height="60" rx="4"/><text x="260" y="52">dbt</text><text x="260" y="68" class="small">tests · HbA1c</text></g>
-          <path class="arrow" d="M290 60h14"/>
-          <g class="box"><rect x="306" y="44" width="32" height="32" rx="4"/><text x="322" y="64" class="small">BI</text></g>
-        </svg>
-        <h3>FHIR quality measures dashboard</h3>
-        <p class="stack">Python · FHIR R4 · SQL Server · dbt · Power BI</p>
-        <p>Synthea FHIR resources parsed into SQL Server, dbt staging and mart models with uniqueness, not-null and relationship tests, an HbA1c control measure written with explicit numerator, denominator and exclusion tables, and Power BI trends with drill-through.</p>
-      </article>
+  <!-- ============ revenue cycle ============ -->
+  <section id="rcm" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">Interactive · synthetic data</p><h2>Revenue-cycle scorecard</h2></div>
+      <p>The scorecard I would hand a revenue-cycle director: denial rate, A/R days, charge lag and clean-claim rate, by facility and payer, with the trend and the reasons behind the denials. Filters change every number and chart. The data is generated with a fixed seed, patterned on the metrics I report at work; it is not AdventHealth data.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Scorecard filters">
+      <label>Facility <select id="f-fac"><option value="all">All facilities</option></select></label>
+      <label>Payer <select id="f-payer"><option value="all">All payers</option></select></label>
+      <label>Window <select id="f-window"><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option><option value="18">All 18 months</option></select></label>
+      <span class="hint" id="f-hint"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid-2">
+      <div class="panel"><h3>Denial rate by month<span>by payer, latest window</span></h3><div class="chart"><canvas id="c-denial"></canvas></div></div>
+      <div class="panel"><h3>A/R days and charge lag<span>monthly, selected filters</span></h3><div class="chart"><canvas id="c-ar"></canvas></div></div>
+      <div class="panel"><h3>A/R aging<span>share of dollars by bucket</span></h3><div class="chart"><canvas id="c-aging"></canvas></div></div>
+      <div class="panel"><h3>Why claims were denied<span>share of denials, selected window</span></h3><div class="chart"><canvas id="c-reasons"></canvas></div></div>
     </div>
   </section>
 
-  <!-- ================= case studies ================= -->
-  <section id="cases" class="wrap block">
-    <div class="head"><h2>Case studies from the job</h2><p>Three problems from AdventHealth, told as problem, what I did, result. Illustrations are drawn, not screenshots: Epic screens never leave the hospital.</p></div>
-
-    <article class="case">
-      <div class="case-text">
-        <p class="kicker">Clarity SQL performance</p>
-        <h3>Nine queries everyone ran, twelve minutes each</h3>
-        <p><b>Problem.</b> Nine frequently used Clarity queries behind operational and analytical reports averaged about 12 minutes. Analysts queued on them; refreshes slipped.</p>
-        <p><b>What I did.</b> Rewrote them one at a time: CTE refactoring, join order and type, tighter filtering pushed to the earliest step, temp-table staging for the expensive intermediates, execution-plan review where it earned its keep. Before each swap, compared the new result set with the old one row for row.</p>
-        <p><b>Result.</b> Average runtime from about 12 minutes to 5, a 58% cut, with identical business results. Reporting that used them stopped being the slow part of the morning.</p>
-      </div>
-      <figure class="case-fig">
-        <svg viewBox="0 0 360 150" role="img" aria-label="Bar chart: before about 12 minutes, after about 5 minutes">
-          <text x="0" y="22" class="axis">average runtime, 9 Clarity queries</text>
-          <text x="0" y="60" class="lab">before</text>
-          <rect x="60" y="44" width="288" height="24" rx="3" class="bar-before"/><text x="340" y="61" class="val" text-anchor="end">≈ 12 min</text>
-          <text x="0" y="110" class="lab">after</text>
-          <rect x="60" y="94" width="120" height="24" rx="3" class="bar-after"/><text x="188" y="111" class="val">≈ 5 min</text>
-          <text x="0" y="144" class="axis">same result set, verified row for row before each swap</text>
-        </svg>
-      </figure>
-    </article>
-
-    <article class="case">
-      <div class="case-text">
-        <p class="kicker">Validation and reconciliation</p>
-        <h3>Twenty-four reports, one Epic upgrade, no surprises</h3>
-        <p><b>Problem.</b> Epic releases and upgrades move reporting logic, ETL and metrics. Checking two dozen production reports by hand before and after each one is slow, and the misses show up as a leader's number changing with no explanation.</p>
-        <p><b>What I did.</b> Built the checks in Python with pandas and pyodbc: row counts, null and duplicate checks, key-level reconciliation, and source-versus-downstream comparison of Clarity extracts against Caboodle tables against Power BI datasets. Ran them before and after each release.</p>
-        <p><b>Result.</b> About 24 production reports validated per upgrade cycle, with SQL, ETL, metric and workflow discrepancies found and fixed before users saw them. The same harness runs during ordinary reporting changes now.</p>
-      </div>
-      <figure class="case-fig">
-        <svg viewBox="0 0 360 150" role="img" aria-label="Clarity, Caboodle and Power BI datasets reconciled by a Python harness">
-          <g class="box"><rect x="6" y="16" width="86" height="34" rx="4"/><text x="49" y="37">Clarity extract</text></g>
-          <g class="box"><rect x="6" y="58" width="86" height="34" rx="4"/><text x="49" y="79">Caboodle table</text></g>
-          <g class="box"><rect x="6" y="100" width="86" height="34" rx="4"/><text x="49" y="121">Power BI dataset</text></g>
-          <path class="arrow" d="M94 33h40M94 75h40M94 117h40"/>
-          <g class="box hi"><rect x="136" y="30" width="100" height="90" rx="6"/><text x="186" y="58">Python harness</text><text x="186" y="76" class="small">rows · nulls · dupes</text><text x="186" y="90" class="small">key reconciliation</text><text x="186" y="104" class="small">before vs after</text></g>
-          <path class="arrow" d="M238 75h40"/>
-          <g class="box"><rect x="280" y="52" width="74" height="46" rx="4"/><text x="317" y="71">release</text><text x="317" y="87" class="small">go / no-go</text></g>
-        </svg>
-      </figure>
-    </article>
-
-    <article class="case">
-      <div class="case-text">
-        <p class="kicker">Choosing the right tool</p>
-        <h3>Not every request is a SQL report</h3>
-        <p><b>Problem.</b> Requests arrive as "I need a report". Build everything as a Clarity extract and you get stale operational views, fragile spreadsheets and a queue. Build everything as a dashboard and operations loses the worklist they actually need.</p>
-        <p><b>What I did.</b> Decide by who uses it, how fresh it must be, and how much they need to interact with it: Reporting Workbench for operational worklists, Radar for in-Epic dashboards, SlicerDicer for self-service exploration, Clarity SQL for detailed history, Caboodle for analytics datasets, Power BI for KPI and leadership views. Six manual Excel reports went to Radar and Power BI under this rule; patient-access questions went to Cogito and SlicerDicer.</p>
-        <p><b>Result.</b> 32 Reporting Workbench reports, 17 Clarity extracts and a set of Radar and Power BI dashboards, each where it belongs, and a shared vocabulary with stakeholders for the next request.</p>
-      </div>
-      <figure class="case-fig">
-        <svg viewBox="0 0 360 150" role="img" aria-label="Tool choice by data freshness and interactivity">
-          <line x1="40" y1="130" x2="350" y2="130" class="axis-line"/><line x1="40" y1="130" x2="40" y2="10" class="axis-line"/>
-          <text x="195" y="146" class="axis" text-anchor="middle">more interactive →</text>
-          <text x="12" y="70" class="axis" transform="rotate(-90 12 70)" text-anchor="middle">fresher →</text>
-          <g class="dot"><circle cx="70" cy="30" r="5"/><text x="80" y="34">Reporting Workbench</text></g>
-          <g class="dot"><circle cx="150" cy="48" r="5"/><text x="160" y="52">Radar</text></g>
-          <g class="dot"><circle cx="300" cy="66" r="5"/><text x="296" y="84" text-anchor="end">SlicerDicer</text></g>
-          <g class="dot"><circle cx="70" cy="110" r="5"/><text x="80" y="114">Clarity SQL</text></g>
-          <g class="dot"><circle cx="170" cy="100" r="5"/><text x="180" y="104">Caboodle</text></g>
-          <g class="dot"><circle cx="270" cy="112" r="5"/><text x="280" y="116">Power BI</text></g>
-        </svg>
-      </figure>
-    </article>
+  <!-- ============ patient access ============ -->
+  <section id="access" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">Interactive · synthetic data</p><h2>Patient-access explorer</h2></div>
+      <p>Where do no-shows cluster? Pick a department and a metric. The heat map is the kind of view I build in Cogito and SlicerDicer for scheduling teams, who then change provider templates and reminder timing where the colour is darkest. Seeded synthetic appointments; the shape (Mondays, early slots, Saturdays, behavioral health) follows what scheduling data usually shows.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Explorer filters">
+      <label>Department <select id="a-dept"></select></label>
+      <label>Metric <select id="a-metric"><option value="noShow">No-show rate</option><option value="cancel">Cancellation rate</option><option value="fill">Template fill rate</option><option value="booked">Booked visits</option></select></label>
+      <span class="hint" id="a-hint"></span>
+    </div>
+    <div class="grid-2 access-grid">
+      <div class="panel wide"><h3 id="a-title">No-show rate by weekday and hour</h3><div class="heat" id="heat" role="table" aria-label="Heat map"></div><p class="legend" id="a-legend"></p></div>
+      <div class="panel"><h3>By weekday<span id="a-sub">no-show rate</span></h3><div class="chart"><canvas id="c-day"></canvas></div></div>
+    </div>
   </section>
 
-  <!-- ================= experience ================= -->
+  <!-- ============ carelake ============ -->
+  <section id="carelake" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">Live · my own project</p><h2>carelake, a FHIR lakehouse</h2></div>
+      <p>Synthea patients arrive as FHIR R4 bundles. JSON Schema decides what passes the door, all eighteen HIPAA Safe Harbor identifier classes are scrubbed before a curated layer exists, and dbt builds a Kimball star on DuckDB. A GitHub Actions run regenerates a cohort every week and publishes a status feed; these charts read that feed right now. <a href="https://jagadish-stack-git.github.io/carelake/" rel="noopener">Status page</a> · <a href="https://github.com/jagadish-stack-git/carelake" rel="noopener">Source and README</a></p>
+    </div>
+    <div class="kpis" id="cl-kpis"></div>
+    <div class="grid-2">
+      <div class="panel"><h3>Chronic conditions that share patients<span>lift against independence; 1.0 means unrelated</span></h3><div class="chart tall"><canvas id="c-pairs"></canvas></div></div>
+      <div class="panel"><h3>Care gaps after a type 2 diabetes diagnosis<span>statin within 365 days (ages 40 to 75), HbA1c within 90 days</span></h3><div class="chart tall"><canvas id="c-gaps"></canvas></div></div>
+      <div class="panel"><h3>What the scrubber did<span>ids hashed and dates offset, per curated table</span></h3><div class="chart tall"><canvas id="c-scrub"></canvas></div></div>
+      <div class="panel"><h3>Cohort size by weekly run<span>from history.json</span></h3><div class="chart tall"><canvas id="c-hist"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ============ tuning ============ -->
+  <section id="tuning" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">Case study</p><h2>Clarity query tuning log</h2></div>
+      <p>Nine frequently used Clarity queries averaged about 12 minutes. One at a time: CTE refactoring, join order, filters pushed to the first step, temp-table staging, execution-plan review. Each rewrite was compared with the old result set row for row before the swap. Average fell to about 5 minutes. Per-query figures below are illustrative and sum to the real averages; the query names are generic on purpose.</p>
+    </div>
+    <div class="panel">
+      <div class="tune-summary" id="tune-summary"></div>
+      <div class="table-wrap">
+        <table class="tune" id="tune">
+          <thead><tr><th data-k="name">Query</th><th data-k="before" class="r">Before</th><th data-k="after" class="r">After</th><th data-k="cut" class="r">Cut</th><th>What changed</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Click a column heading to sort.</p>
+    </div>
+  </section>
+
+  <!-- ============ chooser ============ -->
+  <section id="chooser" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">How I decide</p><h2>Which Epic reporting tool fits the request?</h2></div>
+      <p>"I need a report" can mean six different things. Answer three questions the way a requester would and see what I would build, and why. Six Excel reports became Radar and Power BI under this rule; patient-access questions went to Cogito and SlicerDicer.</p>
+    </div>
+    <div class="chooser panel">
+      <div class="q"><span>Who uses it?</span><div class="opts" data-q="who"><button data-v="front">Front-line staff, in Epic</button><button data-v="analyst">Analysts exploring</button><button data-v="leader">Leaders and managers</button></div></div>
+      <div class="q"><span>How fresh must it be?</span><div class="opts" data-q="fresh"><button data-v="now">Right now</button><button data-v="daily">As of last night</button><button data-v="history">Trends over months</button></div></div>
+      <div class="q"><span>How much do they interact?</span><div class="opts" data-q="interact"><button data-v="list">Work a list</button><button data-v="glance">Glance at KPIs</button><button data-v="slice">Slice and dice</button></div></div>
+      <div class="verdict" id="verdict"><p class="hint">Pick one answer per question.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ measures ============ -->
+  <section id="measures" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">From my FHIR projects</p><h2>Quality-measure SQL, written to be audited</h2></div>
+      <p>Numerator, denominator and exclusions as separate, inspectable tables, so a clinical lead can ask "which patients?" and get a list, not a number. From my FHIR quality-measures and lakehouse projects on synthetic data.</p>
+    </div>
+    <div class="panel code">
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="readmit">30-day readmission</button><button role="tab" data-tab="ed">ED revisit</button><button role="tab" data-tab="a1c">HbA1c control</button><button class="copy" id="copy" type="button">Copy</button></div>
+      <pre id="code" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <!-- ============ experience ============ -->
   <section id="experience" class="wrap block">
-    <div class="head"><h2>Experience</h2><p>Consultancy, then payer, then hospital. Full detail is on <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a>.</p></div>
-    <ol class="timeline">
-      <li>
-        <div class="when">Aug 2024 – now</div>
-        <div>
-          <h3>Senior Epic BI Developer <span>AdventHealth · Zephyrhills, FL · remote</span></h3>
-          <ul>
-            <li>Clinical, revenue-cycle and patient-access analytics across Clarity, Caboodle, Cogito, Reporting Workbench, Radar, SlicerDicer, Analytics Catalog and Extract Framework; HB/PB, Ambulatory, Cadence, OpTime.</li>
-            <li>Seven SSIS packages and SQL Server data marts maintained and tuned; Python reconciliation across Clarity, Caboodle and Power BI; Power BI Service with row-level security and scheduled refresh.</li>
-            <li>Expanded into hands-on Cadence configuration (visit types, provider templates, scheduling rules, decision trees) with an eye on what each change does to the data downstream.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <div class="when">Jul 2021 – Aug 2022</div>
-        <div>
-          <h3>Healthcare BI Developer <span>Humana · India</span></h3>
-          <ul>
-            <li>Eleven SQL Server datasets for claims, membership, utilization, ICD-10, CPT and HCPCS reporting.</li>
-            <li>Six SSIS and Informatica workflows from Oracle, SQL Server and flat files, with source-to-target reconciliation.</li>
-            <li>Four Power BI and Tableau dashboards on claims and utilization, reconciled to the payer data underneath.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <div class="when">Jan 2020 – Jun 2021</div>
-        <div>
-          <h3>Application Development Associate <span>Accenture · India</span></h3>
-          <ul>
-            <li>Fourteen Epic Clarity SQL extracts and template-based Reporting Workbench reports for a healthcare client.</li>
-            <li>Ten SSRS and Crystal reports validated against source extracts; UAT, defect tracking and release support.</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
+    <div class="head"><div><p class="kicker">Background</p><h2>Experience</h2></div><p>Consultancy, then payer, then hospital. Detail on <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a>.</p></div>
+    <div class="grid-3">
+      <article class="panel job"><p class="when">Aug 2024 – now</p><h3>Senior Epic BI Developer</h3><p class="org">AdventHealth · Zephyrhills, FL · remote</p><ul><li>Clinical, revenue-cycle and patient-access analytics on Clarity, Caboodle, Cogito, Reporting Workbench, Radar, SlicerDicer, Analytics Catalog, Extract Framework; HB/PB, Ambulatory, Cadence, OpTime.</li><li>Seven SSIS packages and SQL Server data marts; Python reconciliation across Clarity, Caboodle and Power BI; Power BI Service with RLS.</li><li>Hands-on Cadence configuration: visit types, provider templates, scheduling rules, decision trees, with the downstream data impact in view.</li></ul></article>
+      <article class="panel job"><p class="when">Jul 2021 – Aug 2022</p><h3>Healthcare BI Developer</h3><p class="org">Humana · India</p><ul><li>Eleven SQL Server datasets for claims, membership, utilization, ICD-10, CPT and HCPCS.</li><li>Six SSIS and Informatica workflows from Oracle, SQL Server and flat files, with reconciliation.</li><li>Four Power BI and Tableau dashboards on claims and utilization.</li></ul></article>
+      <article class="panel job"><p class="when">Jan 2020 – Jun 2021</p><h3>Application Development Associate</h3><p class="org">Accenture · India</p><ul><li>Fourteen Epic Clarity SQL extracts and template-based Reporting Workbench reports.</li><li>Ten SSRS and Crystal reports validated against source; UAT, defects, release support.</li></ul></article>
+    </div>
     <p class="edu">Master of Science in Information Systems, Saint Louis University, 2024.</p>
-  </section>
-
-  <!-- ================= skills ================= -->
-  <section id="skills" class="wrap block">
-    <div class="head"><h2>Skills</h2></div>
     <div class="skills">
       <div><h4>Epic</h4><p>Clarity · Caboodle · Cogito · Reporting Workbench · Radar · SlicerDicer · Analytics Catalog · Extract Framework · Cadence · Resolute HB/PB · Ambulatory · OpTime</p></div>
-      <div><h4>SQL and modelling</h4><p>SQL Server · Oracle · T-SQL · CTEs · window functions · execution plans · temp-table staging · star schemas · data marts</p></div>
-      <div><h4>ETL and integration</h4><p>SSIS · Informatica · Alteryx · HL7/Bridges interfaces · external EMR feeds · source-to-target mapping · reconciliation</p></div>
-      <div><h4>BI</h4><p>Power BI (DAX, Power Query, semantic models, RLS, Power BI Service) · Tableau · SSRS · Crystal Reports</p></div>
-      <div><h4>Programming and cloud</h4><p>Python (pandas, pyodbc) · Git · Azure Data Factory · ADLS Gen2 · AWS S3 · Databricks · Snowflake · DuckDB · dbt · FHIR R4 · Synthea</p></div>
-      <div><h4>Domain</h4><p>Denials · A/R days · AR aging · charge lag and capture · CMS reporting · HEDIS · clinical quality · utilization · patient access · ICD-10 · CPT · HCPCS · HIPAA and PHI handling</p></div>
+      <div><h4>SQL and ETL</h4><p>SQL Server · Oracle · T-SQL · execution plans · SSIS · Informatica · Alteryx · HL7/Bridges · star schemas · data marts</p></div>
+      <div><h4>BI and code</h4><p>Power BI (DAX, RLS, Service) · Tableau · SSRS · Crystal · Python (pandas, pyodbc) · dbt · DuckDB · Databricks · Snowflake · Azure Data Factory · FHIR R4</p></div>
+      <div><h4>Domain</h4><p>Denials · A/R · charge lag · CMS reporting · HEDIS · clinical quality · scheduling and patient access · ICD-10 · CPT · HCPCS · HIPAA and PHI handling</p></div>
     </div>
   </section>
 
-  <!-- ================= contact ================= -->
   <section id="contact" class="wrap block contact">
     <h2>Contact</h2>
     <p class="big"><a href="mailto:jagadishreddy0099@gmail.com">jagadishreddy0099@gmail.com</a></p>
@@ -248,7 +167,10 @@
   </section>
 </main>
 
-<footer class="wrap">Hand-written HTML, no framework. The live figures come from the project's own published feed. Diagrams are drawn; no Epic screens appear here.</footer>
-<script src="site.js"></script>
+<footer class="wrap">Hand-written HTML, CSS and JavaScript with Chart.js. The scorecard and explorer run on seeded synthetic data generated in your browser; the carelake charts read that project's published feed. No Epic screens, no real patients.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

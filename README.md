@@ -1,11 +1,10 @@
 # jagadish-stack-git.github.io
 
-My site. Three hand-written files, no build step, served by GitHub Pages from
-the `main` branch.
+My site, served by GitHub Pages from `main`. No build step.
 
 - `index.html` is the page.
-- `site.css` is the look: a sticky left column, serif headings, paper and wine.
-- `site.js` reads the live status feed of my carelake project and fills the
-  strip under the introduction and the four figures on its card.
+- `app.css` is the look.
+- `data.js` generates the seeded synthetic datasets behind the revenue-cycle scorecard, the patient-access explorer and the tuning log, in the visitor's browser.
+- `app.js` draws everything with Chart.js, wires the filters, the heat map, the tool chooser and the SQL tabs, and reads my carelake project's published feed for the live section.
 
 Edit, commit, push. Pages redeploys in about a minute.
