@@ -20,7 +20,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="mark">JR</span>Jagadish Reddy</a>
     <nav aria-label="Sections">
-      <a href="#rcm">Revenue cycle</a><a href="#access">Patient access</a><a href="#carelake">FHIR lake</a><a href="#tuning">Clarity tuning</a><a href="#measures">Measures</a><a href="#experience">Experience</a>
+      <a href="#rcm">Revenue cycle</a><a href="#access">Patient access</a><a href="#carelake">FHIR lake</a><a href="#tuning">Clarity tuning</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
@@ -34,6 +34,7 @@
         <p class="eyebrow">Senior Epic BI Developer · healthcare analytics · Zephyrhills, Florida · remote</p>
         <h1>I build the reports revenue-cycle, clinical and patient-access teams run their week on.</h1>
         <p class="lead">Epic Clarity, Caboodle and Cogito SQL. Reporting Workbench, Radar and SlicerDicer in Epic; Power BI on top; Python reconciliation underneath. Nearly five years across a consultancy, a health plan and a hospital system. Below are working dashboards you can filter, built on synthetic data shaped like the real thing.</p>
+        <p class="chain" aria-label="How my work fits together"><span>Epic BI</span><span>Clarity · Caboodle · Cogito · RWB · Radar · SlicerDicer</span><span>SQL · Power BI · Python · ETL</span><span>clinical · revenue cycle · patient access</span><span>Cadence configuration and workflow support</span></p>
         <p class="cta"><a class="btn" href="#rcm">Open the dashboards</a><a class="btn ghost" href="mailto:jagadishreddy0099@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></p>
       </div>
       <ul class="impact">
@@ -71,7 +72,7 @@
   <section id="access" class="wrap block">
     <div class="head">
       <div><p class="kicker">Interactive · synthetic data</p><h2>Patient-access explorer</h2></div>
-      <p>Where do no-shows cluster? Pick a department and a metric. The heat map is the kind of view I build in Cogito and SlicerDicer for scheduling teams, who then change provider templates and reminder timing where the colour is darkest. Seeded synthetic appointments; the shape (Mondays, early slots, Saturdays, behavioral health) follows what scheduling data usually shows.</p>
+      <p>Where do no-shows cluster? Pick a department and a metric. This is the shape of the patient-access analysis I do at AdventHealth with Cogito and SlicerDicer: appointment scheduling, scheduling utilization, cancellations, no-shows, provider availability, capacity and workflow trends, as self-service views operational teams explore themselves, then act on through provider templates and reminder timing. Seeded synthetic appointments here; the pattern (Mondays, early slots, Saturdays, behavioral health) follows what scheduling data usually shows.</p>
     </div>
     <div class="filters" role="group" aria-label="Explorer filters">
       <label>Department <select id="a-dept"></select></label>
@@ -131,10 +132,23 @@
     </div>
   </section>
 
+  <!-- ============ hands-on projects ============ -->
+  <section id="projects" class="wrap block">
+    <div class="head">
+      <div><p class="kicker">Hands-on technical projects · synthetic data</p><h2>Three more projects, separate from my employment</h2></div>
+      <p>Personal builds on synthetic (Synthea) healthcare data. The platforms here, Databricks, Snowflake, Azure Data Factory, dbt, are project work, not technologies I used in production at AdventHealth, Humana or Accenture.</p>
+    </div>
+    <div class="grid-3">
+      <article class="panel proj"><h3>Healthcare lakehouse</h3><p class="stack">Databricks · AWS S3 · PySpark · Spark SQL · Unity Catalog</p><p>A medallion lakehouse on Synthea EHR and FHIR data: Synthea → S3 → Databricks Auto Loader → bronze → silver → gold → analytics. Patient, encounter and account structures, PySpark transformations, Spark SQL, data-quality checks, and 30-day readmission, ED revisit, denial-rate and A/R-day calculations under Unity Catalog governance.</p></article>
+      <article class="panel proj"><h3>Cloud healthcare data pipeline</h3><p class="stack">AWS S3 · Azure Data Factory · Snowflake · Python</p><p>A parameterized Data Factory pipeline ingesting synthetic healthcare data from S3 into Snowflake, with retries and failure handling. Encounters and claims modelled as star-schema reporting tables; pandas row-count, duplicate and null-key checks gate each publish.</p></article>
+      <article class="panel proj"><h3>FHIR quality measures dashboard</h3><p class="stack">Python · FHIR R4 · SQL Server · dbt · Power BI</p><p>Synthea FHIR resources parsed into SQL Server, dbt staging and mart models with data-quality tests, SQL-based HbA1c quality-measure logic and Power BI reporting. The measure SQL below comes from this work.</p></article>
+    </div>
+  </section>
+
   <!-- ============ measures ============ -->
   <section id="measures" class="wrap block">
     <div class="head">
-      <div><p class="kicker">From my FHIR projects</p><h2>Quality-measure SQL, written to be audited</h2></div>
+      <div><p class="kicker">From the projects above</p><h2>Quality-measure SQL, written to be audited</h2></div>
       <p>Numerator, denominator and exclusions as separate, inspectable tables, so a clinical lead can ask "which patients?" and get a list, not a number. From my FHIR quality-measures and lakehouse projects on synthetic data.</p>
     </div>
     <div class="panel code">
@@ -146,10 +160,58 @@
   <!-- ============ experience ============ -->
   <section id="experience" class="wrap block">
     <div class="head"><div><p class="kicker">Background</p><h2>Experience</h2></div><p>Consultancy, then payer, then hospital. Detail on <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a>.</p></div>
-    <div class="grid-3">
-      <article class="panel job"><p class="when">Aug 2024 – now</p><h3>Senior Epic BI Developer</h3><p class="org">AdventHealth · Zephyrhills, FL · remote</p><ul><li>Clinical, revenue-cycle and patient-access analytics on Clarity, Caboodle, Cogito, Reporting Workbench, Radar, SlicerDicer, Analytics Catalog, Extract Framework; HB/PB, Ambulatory, Cadence, OpTime.</li><li>Seven SSIS packages and SQL Server data marts; Python reconciliation across Clarity, Caboodle and Power BI; Power BI Service with RLS.</li><li>Hands-on Cadence configuration: visit types, provider templates, scheduling rules, decision trees, with the downstream data impact in view.</li></ul></article>
-      <article class="panel job"><p class="when">Jul 2021 – Aug 2022</p><h3>Healthcare BI Developer</h3><p class="org">Humana · India</p><ul><li>Eleven SQL Server datasets for claims, membership, utilization, ICD-10, CPT and HCPCS.</li><li>Six SSIS and Informatica workflows from Oracle, SQL Server and flat files, with reconciliation.</li><li>Four Power BI and Tableau dashboards on claims and utilization.</li></ul></article>
-      <article class="panel job"><p class="when">Jan 2020 – Jun 2021</p><h3>Application Development Associate</h3><p class="org">Accenture · India</p><ul><li>Fourteen Epic Clarity SQL extracts and template-based Reporting Workbench reports.</li><li>Ten SSRS and Crystal reports validated against source; UAT, defects, release support.</li></ul></article>
+    <ol class="progress" aria-label="Career progression">
+      <li><b>Accenture</b><span>healthcare reporting foundation</span><small>Clarity SQL · Reporting Workbench · SSRS and Crystal · validation · UAT</small></li>
+      <li><b>Humana</b><span>payer analytics, ETL and BI</span><small>claims · membership · utilization · SQL Server · Oracle · SSIS · Informatica · Power BI · Tableau</small></li>
+      <li><b>AdventHealth</b><span>Senior Epic BI and healthcare analytics</span><small>Clarity · Caboodle · Cogito · RWB · Radar · SlicerDicer · Power BI · Python · SSIS · clinical, revenue cycle and patient access · selected Cadence configuration and workflow support</small></li>
+    </ol>
+    <div class="exp">
+      <article class="panel job adv">
+        <p class="when">Aug 2024 – now</p><h3>Senior Epic BI Developer</h3><p class="org">AdventHealth · Zephyrhills, FL · remote</p>
+        <p class="overview">At AdventHealth, I work as a Senior Epic BI Developer supporting clinical, revenue-cycle and patient-access analytics. My primary work spans Clarity, Caboodle, Cogito, Reporting Workbench, Radar, SlicerDicer, SQL, Power BI, Python validation and SSIS. My responsibilities have also expanded into selected hands-on Epic Cadence configuration and Patient Access workflow support.</p>
+        <div class="subs">
+          <div class="sub">
+            <h4>Epic reporting and analytics</h4>
+            <ul>
+              <li>Built 32 Reporting Workbench reports and 17 Clarity SQL extracts for HB/PB, Ambulatory, Cadence and OpTime requirements, choosing the tool by user, freshness and interaction so operational lists stay in Epic and trends go to Power BI.</li>
+              <li>Optimized 9 high-use Clarity queries using CTE refactoring, join tuning, earlier filtering and execution-plan review, reducing average runtime from about 12 minutes to 5, with each rewrite verified against the old result set.</li>
+              <li>Replaced 6 manual Excel reports with Radar dashboards and Power BI scorecards (DAX) for denial rate, A/R days and charge lag, so revenue-cycle leaders monitor KPIs without rebuilt spreadsheets.</li>
+              <li>Supported Analytics Catalog metadata and Extract Framework content so existing reporting is found and reused instead of duplicated.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h4>Patient-access analytics with Cogito and SlicerDicer</h4>
+            <ul>
+              <li>Built and refined Cogito and SlicerDicer views on appointment scheduling, scheduling utilization, cancellations, no-shows, provider availability, capacity and workflow trends, so scheduling and operations teams explore access patterns themselves rather than wait for a report.</li>
+              <li>SlicerDicer is part of my Epic BI work: the self-service layer for interactive operational analysis, with Clarity and Reporting Workbench behind it for the detail.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h4>Epic Cadence configuration and Patient Access</h4>
+            <ul>
+              <li>Hands-on Cadence configuration and workflow support: visit types, provider templates, scheduling rules, selected decision-tree changes and Patient Access workflows, as an additional capability alongside my BI work.</li>
+              <li>Every change is followed downstream: I validate how it lands in the operational data and the reports built on it, so a scheduling change and its analytics stay consistent.</li>
+            </ul>
+            <p class="flow"><span>Cadence workflow or configuration change</span><span>operational data</span><span>Clarity</span><span>Reporting Workbench · SlicerDicer</span><span>downstream analytics</span></p>
+          </div>
+          <div class="sub">
+            <h4>Validation, ETL and releases</h4>
+            <ul>
+              <li>Automated validation in Python (pandas, pyodbc): row counts, null and duplicate checks, key-level reconciliation of Clarity extracts against Caboodle tables and Power BI datasets, to catch SQL, ETL and metric discrepancies before users do.</li>
+              <li>Validated 24 production reports during Epic releases and upgrades by comparing results before and after each change.</li>
+              <li>Maintained and tuned 7 SSIS packages feeding SQL Server data marts (Epic reporting data → ETL → data mart → reporting datasets → Power BI), reconciling loads against the source.</li>
+              <li>Power BI Service governance: row-level security, dataset governance, scheduled refresh.</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="results">
+          <li><b>9</b> Clarity queries, 12 → 5 min</li><li><b>6</b> Excel reports retired</li><li><b>32</b> RWB reports</li><li><b>17</b> Clarity extracts</li><li><b>24</b> reports validated through upgrades</li><li><b>7</b> SSIS packages tuned</li><li>Analytics Catalog and Extract Framework</li>
+        </ul>
+      </article>
+      <div class="grid-2">
+      <article class="panel job"><p class="when">Jul 2021 – Aug 2022</p><h3>Healthcare BI Developer</h3><p class="org">Humana · India · payer analytics, ETL and BI</p><ul><li>Developed 11 SQL Server datasets for claims, membership, utilization, ICD-10, CPT and HCPCS reporting, so analysts had reusable queries for monthly business reviews.</li><li>Maintained 6 SSIS and Informatica workflows from Oracle, SQL Server and flat files, reconciling source-to-target counts, keys and totals so the reporting datasets could be trusted.</li><li>Delivered 4 Power BI and Tableau dashboards on claims and utilization trends, each reconciled to the payer data underneath.</li></ul></article>
+      <article class="panel job"><p class="when">Jan 2020 – Jun 2021</p><h3>Application Development Associate</h3><p class="org">Accenture · India · where I built my healthcare reporting foundation</p><ul><li>Supported 14 Epic Clarity SQL extracts and template-based Reporting Workbench reports for a healthcare client's encounter, workflow and departmental reporting.</li><li>Validated 10 SSRS and Crystal reports against source extracts and supported UAT, defect documentation and production releases with senior developers and Epic analysts.</li></ul></article>
+      </div>
     </div>
     <p class="edu">Master of Science in Information Systems, Saint Louis University, 2024.</p>
     <div class="skills">
