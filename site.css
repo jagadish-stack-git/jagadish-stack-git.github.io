@@ -99,3 +99,37 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule);
   .skills div { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } html { scroll-behavior: auto; } }
+
+/* job sections */
+.jobhead { margin: 0 0 14px; }
+.jobhead h4 { font: 600 24px/1.2 var(--serif); margin: 0; }
+.jobhead p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.block > p { max-width: 70ch; }
+.sub { margin-top: 20px; max-width: 70ch; }
+.sub h5 { font: 600 17px/1.3 var(--serif); margin: 0 0 6px; color: var(--ink); }
+.sub p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.results { margin-top: 24px; padding: 16px 20px; background: var(--paper-2); border: 1px solid var(--rule); max-width: 70ch; }
+.results h5 { margin: 0 0 8px; font: 600 12.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--wine); }
+.results ul { margin: 0; padding-left: 18px; }
+.results li { margin: 4px 0; font-size: 15.5px; }
+.env { margin: 16px 0 0; font-size: 13.5px; color: var(--ink-2); max-width: 78ch; line-height: 1.55; }
+.feature h4 em { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--moss); vertical-align: middle; margin-left: 8px; }
+.note { color: var(--ink-2); font-size: 15px; margin: -6px 0 18px; }
+.three { margin-top: 28px; }
+
+/* progression */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+.steps li { position: relative; padding: 18px 18px 18px 20px; border: 1px solid var(--rule); background: var(--paper-2); counter-increment: s; }
+.steps li::before { content: counter(s); position: absolute; top: -12px; left: 14px; width: 24px; height: 24px; border-radius: 50%; background: var(--wine); color: #fff; font: 600 13px/24px var(--sans); text-align: center; }
+.steps b { display: block; font: 600 19px/1.2 var(--serif); }
+.steps span { display: block; color: var(--ink); font-size: 15px; margin: 4px 0 8px; }
+.steps small { display: block; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+
+/* value chain */
+.chain { list-style: none; margin: 14px 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chain li { padding: 6px 12px; border: 1px solid var(--rule); background: var(--paper-2); font-size: 14.5px; }
+.chain li:not(:last-child)::after { content: "→"; margin-left: 10px; color: var(--wine); }
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; gap: 22px; }
+}
