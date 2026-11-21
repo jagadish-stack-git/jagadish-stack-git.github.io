@@ -1,5 +1,5 @@
-/* The interactive bits. Synthetic data comes from data.js (seeded); the carelake
-   section reads that project's published feed. */
+/* The interactive bits: the live carelake charts, the tuning log, the tool
+   chooser and the SQL tabs. */
 (() => {
   const D = window.PORTFOLIO_DATA;
   const el = (id) => document.getElementById(id);
@@ -37,110 +37,7 @@
     charts[id] = new Chart(el(id), cfg);
     return charts[id];
   }
-  function restyleCharts() { renderRcm(); renderAccess(); if (window.__carelake) renderCarelake(window.__carelake.s, window.__carelake.h); }
-
-  // ---------- revenue cycle ----------
-  D.FACILITIES.forEach((f) => el("f-fac").insertAdjacentHTML("beforeend", `<option>${f}</option>`));
-  D.PAYERS.forEach((p) => el("f-payer").insertAdjacentHTML("beforeend", `<option>${p}</option>`));
-  ["f-fac", "f-payer", "f-window"].forEach((id) => el(id).addEventListener("change", renderRcm));
-
-  function rcmRows() {
-    const fac = el("f-fac").value, pay = el("f-payer").value, n = +el("f-window").value;
-    const months = D.MONTHS.slice(-n);
-    return { months, rows: D.rcm.filter((r) => months.includes(r.month) && (fac === "all" || r.facility === fac) && (pay === "all" || r.payer === pay)), fac, pay };
-  }
-  function agg(rows) {
-    const claims = rows.reduce((a, r) => a + r.claims, 0);
-    const denied = rows.reduce((a, r) => a + r.denied, 0);
-    const w = (k) => rows.reduce((a, r) => a + r[k] * r.claims, 0) / (claims || 1);
-    return { claims, denied, denialRate: denied / (claims || 1), arDays: w("arDays"), chargeLag: w("chargeLag"), cleanClaim: w("cleanClaim"), charges: rows.reduce((a, r) => a + r.charges, 0) };
-  }
-  function renderRcm() {
-    const { months, rows, fac, pay } = rcmRows();
-    const half = Math.floor(months.length / 2);
-    const recent = agg(rows.filter((r) => months.slice(half).includes(r.month)));
-    const earlier = agg(rows.filter((r) => months.slice(0, half).includes(r.month)));
-    const all = agg(rows);
-    const delta = (a, b, lowerIsBetter, unit = "pt") => {
-      const d = a - b;
-      const cls = Math.abs(d) < 1e-9 ? "flat" : (d < 0) === lowerIsBetter ? "good" : "bad";
-      const txt = unit === "pt" ? `${d > 0 ? "+" : ""}${(d * 100).toFixed(1)} pt` : `${d > 0 ? "+" : ""}${d.toFixed(1)} ${unit}`;
-      return `<div class="d ${cls}">${txt} vs earlier half of window</div>`;
-    };
-    el("kpis").innerHTML = [
-      ["Denial rate", pct(all.denialRate), delta(recent.denialRate, earlier.denialRate, true)],
-      ["A/R days", fmt(all.arDays, 1), delta(recent.arDays, earlier.arDays, true, "days")],
-      ["Charge lag", `${fmt(all.chargeLag, 1)} d`, delta(recent.chargeLag, earlier.chargeLag, true, "days")],
-      ["Clean-claim rate", pct(all.cleanClaim), delta(recent.cleanClaim, earlier.cleanClaim, false)],
-    ].map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div>${d}</div>`).join("");
-    el("f-hint").textContent = `${fmt(all.claims)} claims · ${fmt(all.denied)} denied · $${fmt(all.charges / 1e6, 1)}M charges · ${fac === "all" ? "all facilities" : fac} · ${pay === "all" ? "all payers" : pay}`;
-
-    const colors = SERIES();
-    const payers = pay === "all" ? D.PAYERS : [pay];
-    make("c-denial", {
-      type: "line",
-      data: { labels: months, datasets: payers.map((p, i) => ({ label: p, borderColor: colors[i % colors.length], backgroundColor: colors[i % colors.length], tension: .3, pointRadius: 2, borderWidth: 2,
-        data: months.map((m) => { const rs = rows.filter((r) => r.month === m && r.payer === p); const a = agg(rs); return rs.length ? +(a.denialRate * 100).toFixed(2) : null; }) })) },
-      options: { ...base(), scales: { ...base().scales, y: { ...base().scales.y, ticks: { ...base().scales.y.ticks, callback: (v) => v + "%" } } } },
-    });
-    make("c-ar", {
-      type: "bar",
-      data: { labels: months, datasets: [
-        { type: "bar", label: "A/R days", yAxisID: "y", backgroundColor: colors[0], borderRadius: 4, data: months.map((m) => +agg(rows.filter((r) => r.month === m)).arDays.toFixed(1)) },
-        { type: "line", label: "Charge lag (days)", yAxisID: "y1", borderColor: colors[1], backgroundColor: colors[1], tension: .3, pointRadius: 2, borderWidth: 2, data: months.map((m) => +agg(rows.filter((r) => r.month === m)).chargeLag.toFixed(1)) },
-      ] },
-      options: { ...base(), scales: { ...base().scales, y1: { position: "right", ticks: { color: palette().ink2, font: { size: 11 } }, grid: { drawOnChartArea: false } } } },
-    });
-    const facs = fac === "all" ? D.FACILITIES : [fac];
-    make("c-aging", {
-      type: "bar",
-      data: { labels: ["0–30", "31–60", "61–90", "91–120", "120+"], datasets: facs.map((f, i) => ({ label: f, backgroundColor: colors[i % colors.length], borderRadius: 4, data: D.aging[f].map((x) => +(x * 100).toFixed(1)) })) },
-      options: { ...base(), scales: { ...base().scales, y: { ...base().scales.y, ticks: { ...base().scales.y.ticks, callback: (v) => v + "%" } } } },
-    });
-    const reasons = D.DENIAL_REASONS.map((_, k) => rows.reduce((a, r) => a + r.reasons[k] * r.denied, 0) / (all.denied || 1));
-    const order = reasons.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
-    make("c-reasons", {
-      type: "bar",
-      data: { labels: order.map(([, i]) => D.DENIAL_REASONS[i]), datasets: [{ label: "share of denials", backgroundColor: colors[0], borderRadius: 4, data: order.map(([v]) => +(v * 100).toFixed(1)) }] },
-      options: { ...base(), indexAxis: "y", plugins: { ...base().plugins, legend: { display: false } }, scales: { ...base().scales, x: { ...base().scales.x, ticks: { ...base().scales.x.ticks, callback: (v) => v + "%" } } } },
-    });
-  }
-
-  // ---------- patient access ----------
-  D.DEPTS.forEach((d) => el("a-dept").insertAdjacentHTML("beforeend", `<option>${d}</option>`));
-  ["a-dept", "a-metric"].forEach((id) => el(id).addEventListener("change", renderAccess));
-  const METRIC = { noShow: ["No-show rate", (c) => c.noShow, (v) => pct(v, 0), true], cancel: ["Cancellation rate", (c) => c.cancel, (v) => pct(v, 0), true], fill: ["Template fill rate", (c) => c.fill, (v) => pct(v, 0), false], booked: ["Booked visits", (c) => c.booked, (v) => fmt(v), false] };
-  function mix(a, b, t) {
-    const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
-    return `rgb(${pa.map((x, i) => Math.round(x + (pb[i] - x) * t)).join(",")})`;
-  }
-  function renderAccess() {
-    const dept = el("a-dept").value, key = el("a-metric").value;
-    const [name, get, show, higherIsWorse] = METRIC[key];
-    const grid = D.access[dept];
-    const vals = grid.flat().map(get);
-    const lo = Math.min(...vals), hi = Math.max(...vals);
-    el("a-title").textContent = `${name} by weekday and hour · ${dept}`;
-    el("a-sub").textContent = name.toLowerCase();
-    const c0 = css("--heat-0"), c1 = css("--heat-1");
-    let html = `<div></div>` + D.HOURS.map((h) => `<div class="h">${h > 12 ? h - 12 : h}${h >= 12 ? "p" : "a"}</div>`).join("");
-    D.DAYS.forEach((day, di) => {
-      html += `<div class="d">${day}</div>` + D.HOURS.map((h, hi) => {
-        const c = grid[di][hi], v = get(c), t = hi === lo ? 0 : (v - lo) / (hi - lo || 1);
-        const dark = t > 0.6;
-        return `<div class="c" style="background:${mix(c0, c1, t)};color:${dark ? "#fff" : "inherit"}" data-tip="${day} ${h}:00 · ${name.toLowerCase()} ${show(v)} · ${c.booked} booked">${show(v)}</div>`;
-      }).join("");
-    });
-    el("heat").innerHTML = html;
-    el("a-legend").innerHTML = `<span>${show(lo)}</span><i></i><span>${show(hi)}</span><span>· ${higherIsWorse ? "darker is worse" : "darker is higher"}</span>`;
-    const byDay = D.DAYS.map((_, di) => { const cells = grid[di]; const booked = cells.reduce((a, c) => a + c.booked, 0); return key === "booked" ? booked : cells.reduce((a, c) => a + get(c) * c.booked, 0) / booked; });
-    el("a-hint").textContent = `${fmt(grid.flat().reduce((a, c) => a + c.booked, 0))} booked visits in the sample week · ${dept}`;
-    make("c-day", {
-      type: "bar",
-      data: { labels: D.DAYS, datasets: [{ label: name, backgroundColor: SERIES()[0], borderRadius: 6, data: byDay.map((v) => key === "booked" ? v : +(v * 100).toFixed(1)) }] },
-      options: { ...base(), plugins: { ...base().plugins, legend: { display: false } }, scales: { ...base().scales, y: { ...base().scales.y, ticks: { ...base().scales.y.ticks, callback: (v) => key === "booked" ? v : v + "%" } } } },
-    });
-  }
+  function restyleCharts() { if (window.__carelake) renderCarelake(window.__carelake.s, window.__carelake.h); }
 
   // ---------- carelake (live) ----------
   async function feed(name) {
@@ -332,8 +229,6 @@ select (select count(*) from denominator) as denominator,
   });
 
   // ---------- go ----------
-  renderRcm();
-  renderAccess();
   renderTune();
   showTab("readmit");
 })();

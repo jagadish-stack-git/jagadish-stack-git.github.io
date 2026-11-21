@@ -14,13 +14,13 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#rcm">Skip to the dashboards</a>
+<a class="skip" href="#opsboard">Skip to the work</a>
 
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="mark">JR</span>Jagadish Reddy</a>
     <nav aria-label="Sections">
-      <a href="#rcm">Revenue cycle</a><a href="#access">Patient access</a><a href="#carelake">FHIR lake</a><a href="#tuning">Clarity tuning</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+      <a href="#opsboard">Dashboards</a><a href="#carelake">FHIR lake</a><a href="#tuning">Clarity tuning</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
@@ -33,9 +33,9 @@
       <div>
         <p class="eyebrow">Senior Epic BI Developer · healthcare analytics · Zephyrhills, Florida · remote</p>
         <h1>I build the reports revenue-cycle, clinical and patient-access teams run their week on.</h1>
-        <p class="lead">Epic Clarity, Caboodle and Cogito SQL. Reporting Workbench, Radar and SlicerDicer in Epic; Power BI on top; Python reconciliation underneath. Nearly five years across a consultancy, a health plan and a hospital system. Below are working dashboards you can filter, built on synthetic data shaped like the real thing.</p>
+        <p class="lead">Epic Clarity, Caboodle and Cogito SQL. Reporting Workbench, Radar and SlicerDicer in Epic; Power BI on top; Python reconciliation underneath. Nearly five years across a consultancy, a health plan and a hospital system. Below: two live projects of my own on synthetic data, three more hands-on builds, and the way I work.</p>
         <p class="chain" aria-label="How my work fits together"><span>Epic BI</span><span>Clarity · Caboodle · Cogito · RWB · Radar · SlicerDicer</span><span>SQL · Power BI · Python · ETL</span><span>clinical · revenue cycle · patient access</span><span>Cadence configuration and workflow support</span></p>
-        <p class="cta"><a class="btn" href="#rcm">Open the dashboards</a><a class="btn ghost" href="mailto:jagadishreddy0099@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></p>
+        <p class="cta"><a class="btn" href="#opsboard">See the work</a><a class="btn ghost" href="mailto:jagadishreddy0099@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></p>
       </div>
       <ul class="impact">
         <li><b>12 → 5<small>min</small></b><span>average runtime of nine heavy Clarity queries after tuning</span></li>
@@ -47,42 +47,13 @@
     <div class="live" id="live"><span class="pulse" aria-hidden="true"></span><span id="live-text">checking the live project…</span></div>
   </section>
 
-  <!-- ============ revenue cycle ============ -->
-  <section id="rcm" class="wrap block">
+  <!-- ============ opsboard ============ -->
+  <section id="opsboard" class="wrap block">
     <div class="head">
-      <div><p class="kicker">Hands-on project · Epic-style dashboards on synthetic data · 1 of 2</p><h2>Revenue-cycle scorecard</h2></div>
-      <p>The scorecard I would hand a revenue-cycle director: denial rate, A/R days, charge lag and clean-claim rate, by facility and payer, with the trend and the reasons behind the denials. Filters change every number and chart. The data is generated with a fixed seed, patterned on the metrics I report at work; it is not AdventHealth data.</p>
+      <div><p class="kicker">Live · my own project</p><h2>opsboard, two Epic-style dashboards</h2></div>
+      <p>The revenue-cycle scorecard and patient-access explorer a director and a scheduling manager would open on Monday morning, built the way I build them in Radar, Power BI and SlicerDicer: KPIs with period deltas, denial trend by payer, A/R aging, denial reasons, a no-show heat map by weekday and hour, written metric definitions, shareable filter links and CSV downloads. Seeded synthetic data generated in the browser; none of it is any hospital's. <a href="https://jagadish-stack-git.github.io/opsboard/" rel="noopener">Open opsboard</a> · <a href="https://github.com/jagadish-stack-git/opsboard" rel="noopener">Source and README</a></p>
     </div>
-    <div class="filters" role="group" aria-label="Scorecard filters">
-      <label>Facility <select id="f-fac"><option value="all">All facilities</option></select></label>
-      <label>Payer <select id="f-payer"><option value="all">All payers</option></select></label>
-      <label>Window <select id="f-window"><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option><option value="18">All 18 months</option></select></label>
-      <span class="hint" id="f-hint"></span>
-    </div>
-    <div class="kpis" id="kpis"></div>
-    <div class="grid-2">
-      <div class="panel"><h3>Denial rate by month<span>by payer, latest window</span></h3><div class="chart"><canvas id="c-denial"></canvas></div></div>
-      <div class="panel"><h3>A/R days and charge lag<span>monthly, selected filters</span></h3><div class="chart"><canvas id="c-ar"></canvas></div></div>
-      <div class="panel"><h3>A/R aging<span>share of dollars by bucket</span></h3><div class="chart"><canvas id="c-aging"></canvas></div></div>
-      <div class="panel"><h3>Why claims were denied<span>share of denials, selected window</span></h3><div class="chart"><canvas id="c-reasons"></canvas></div></div>
-    </div>
-  </section>
-
-  <!-- ============ patient access ============ -->
-  <section id="access" class="wrap block">
-    <div class="head">
-      <div><p class="kicker">Hands-on project · Epic-style dashboards on synthetic data · 2 of 2</p><h2>Patient-access explorer</h2></div>
-      <p>Where do no-shows cluster? Pick a department and a metric. This is the shape of the patient-access analysis I do at AdventHealth with Cogito and SlicerDicer: appointment scheduling, scheduling utilization, cancellations, no-shows, provider availability, capacity and workflow trends, as self-service views operational teams explore themselves, then act on through provider templates and reminder timing. Seeded synthetic appointments here; the pattern (Mondays, early slots, Saturdays, behavioral health) follows what scheduling data usually shows.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Explorer filters">
-      <label>Department <select id="a-dept"></select></label>
-      <label>Metric <select id="a-metric"><option value="noShow">No-show rate</option><option value="cancel">Cancellation rate</option><option value="fill">Template fill rate</option><option value="booked">Booked visits</option></select></label>
-      <span class="hint" id="a-hint"></span>
-    </div>
-    <div class="grid-2 access-grid">
-      <div class="panel wide"><h3 id="a-title">No-show rate by weekday and hour</h3><div class="heat" id="heat" role="table" aria-label="Heat map"></div><p class="legend" id="a-legend"></p></div>
-      <div class="panel"><h3>By weekday<span id="a-sub">no-show rate</span></h3><div class="chart"><canvas id="c-day"></canvas></div></div>
-    </div>
+    <div class="panel opsframe"><iframe src="https://jagadish-stack-git.github.io/opsboard/#?fac=all&payer=all&win=12&dept=Primary+care&metric=noShow" title="opsboard, live" loading="lazy"></iframe><p class="hint">Embedded live. If it does not load here, <a href="https://jagadish-stack-git.github.io/opsboard/" rel="noopener">open it in its own tab</a>.</p></div>
   </section>
 
   <!-- ============ carelake ============ -->
@@ -135,11 +106,11 @@
   <!-- ============ hands-on projects ============ -->
   <section id="projects" class="wrap block">
     <div class="head">
-      <div><p class="kicker">Hands-on technical projects · synthetic data</p><h2>Four hands-on projects, separate from my employment</h2></div>
-      <p>Personal builds on synthetic healthcare data. The platforms here, Databricks, Snowflake, Azure Data Factory, dbt, are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The live FHIR lakehouse above is a fifth.</p>
+      <div><p class="kicker">Hands-on technical projects · synthetic data</p><h2>Hands-on projects, separate from my employment</h2></div>
+      <p>Personal builds on synthetic healthcare data. The platforms here, Databricks, Snowflake, Azure Data Factory, dbt, are project work, not technologies I used in production at AdventHealth, Humana or Accenture. opsboard and carelake above are live; the other three are write-ups.</p>
     </div>
     <div class="grid-2 proj-grid">
-      <article class="panel proj"><h3>Epic-style operational dashboards <a class="jump" href="#rcm">open ↑</a></h3><p class="stack">HTML · JavaScript · Chart.js · seeded synthetic data</p><p>The revenue-cycle scorecard and patient-access explorer at the top of this page. A seeded generator builds 18 months of claims across four facilities and five payers, and a week of appointments across five departments, in the browser; the page then does what my Radar, Power BI and SlicerDicer work does at the hospital: KPIs with period deltas, trend by payer, A/R aging, denial reasons, and a no-show heat map by weekday and hour, all filterable. Built so a reader can click the metrics I talk about instead of taking my word for them.</p></article>
+      <article class="panel proj"><h3>opsboard <a class="jump" href="https://jagadish-stack-git.github.io/opsboard/" rel="noopener">live ↗</a></h3><p class="stack">HTML · JavaScript · Chart.js · seeded synthetic data</p><p>Two Epic-style operational dashboards: a revenue-cycle scorecard (denial rate, A/R days, charge lag, clean-claim rate, aging, denial reasons) and a patient-access explorer (no-shows, cancellations, template fill by weekday and hour), with written metric definitions, shareable views and CSV downloads. Built so a reader can click the metrics I talk about instead of taking my word for them.</p></article>
       <article class="panel proj"><h3>Healthcare lakehouse</h3><p class="stack">Databricks · AWS S3 · PySpark · Spark SQL · Unity Catalog</p><p>A medallion lakehouse on Synthea EHR and FHIR data: Synthea → S3 → Databricks Auto Loader → bronze → silver → gold → analytics. Patient, encounter and account structures, PySpark transformations, Spark SQL, data-quality checks, and 30-day readmission, ED revisit, denial-rate and A/R-day calculations under Unity Catalog governance.</p></article>
       <article class="panel proj"><h3>Cloud healthcare data pipeline</h3><p class="stack">AWS S3 · Azure Data Factory · Snowflake · Python</p><p>A parameterized Data Factory pipeline ingesting synthetic healthcare data from S3 into Snowflake, with retries and failure handling. Encounters and claims modelled as star-schema reporting tables; pandas row-count, duplicate and null-key checks gate each publish.</p></article>
       <article class="panel proj"><h3>FHIR quality measures dashboard</h3><p class="stack">Python · FHIR R4 · SQL Server · dbt · Power BI</p><p>Synthea FHIR resources parsed into SQL Server, dbt staging and mart models with data-quality tests, SQL-based HbA1c quality-measure logic and Power BI reporting. The measure SQL below comes from this work.</p></article>
@@ -230,7 +201,7 @@
   </section>
 </main>
 
-<footer class="wrap">Hand-written HTML, CSS and JavaScript with Chart.js. The scorecard and explorer run on seeded synthetic data generated in your browser; the carelake charts read that project's published feed. No Epic screens, no real patients.</footer>
+<footer class="wrap">Hand-written HTML, CSS and JavaScript with Chart.js. The carelake charts read that project's published feed; opsboard is embedded from its own site. No Epic screens, no real patients.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data.js"></script>
