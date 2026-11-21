@@ -50,7 +50,7 @@
   <!-- ============ revenue cycle ============ -->
   <section id="rcm" class="wrap block">
     <div class="head">
-      <div><p class="kicker">Interactive · synthetic data</p><h2>Revenue-cycle scorecard</h2></div>
+      <div><p class="kicker">Hands-on project · Epic-style dashboards on synthetic data · 1 of 2</p><h2>Revenue-cycle scorecard</h2></div>
       <p>The scorecard I would hand a revenue-cycle director: denial rate, A/R days, charge lag and clean-claim rate, by facility and payer, with the trend and the reasons behind the denials. Filters change every number and chart. The data is generated with a fixed seed, patterned on the metrics I report at work; it is not AdventHealth data.</p>
     </div>
     <div class="filters" role="group" aria-label="Scorecard filters">
@@ -71,7 +71,7 @@
   <!-- ============ patient access ============ -->
   <section id="access" class="wrap block">
     <div class="head">
-      <div><p class="kicker">Interactive · synthetic data</p><h2>Patient-access explorer</h2></div>
+      <div><p class="kicker">Hands-on project · Epic-style dashboards on synthetic data · 2 of 2</p><h2>Patient-access explorer</h2></div>
       <p>Where do no-shows cluster? Pick a department and a metric. This is the shape of the patient-access analysis I do at AdventHealth with Cogito and SlicerDicer: appointment scheduling, scheduling utilization, cancellations, no-shows, provider availability, capacity and workflow trends, as self-service views operational teams explore themselves, then act on through provider templates and reminder timing. Seeded synthetic appointments here; the pattern (Mondays, early slots, Saturdays, behavioral health) follows what scheduling data usually shows.</p>
     </div>
     <div class="filters" role="group" aria-label="Explorer filters">
@@ -135,10 +135,11 @@
   <!-- ============ hands-on projects ============ -->
   <section id="projects" class="wrap block">
     <div class="head">
-      <div><p class="kicker">Hands-on technical projects · synthetic data</p><h2>Three more projects, separate from my employment</h2></div>
-      <p>Personal builds on synthetic (Synthea) healthcare data. The platforms here, Databricks, Snowflake, Azure Data Factory, dbt, are project work, not technologies I used in production at AdventHealth, Humana or Accenture.</p>
+      <div><p class="kicker">Hands-on technical projects · synthetic data</p><h2>Four hands-on projects, separate from my employment</h2></div>
+      <p>Personal builds on synthetic healthcare data. The platforms here, Databricks, Snowflake, Azure Data Factory, dbt, are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The live FHIR lakehouse above is a fifth.</p>
     </div>
-    <div class="grid-3">
+    <div class="grid-2 proj-grid">
+      <article class="panel proj"><h3>Epic-style operational dashboards <a class="jump" href="#rcm">open ↑</a></h3><p class="stack">HTML · JavaScript · Chart.js · seeded synthetic data</p><p>The revenue-cycle scorecard and patient-access explorer at the top of this page. A seeded generator builds 18 months of claims across four facilities and five payers, and a week of appointments across five departments, in the browser; the page then does what my Radar, Power BI and SlicerDicer work does at the hospital: KPIs with period deltas, trend by payer, A/R aging, denial reasons, and a no-show heat map by weekday and hour, all filterable. Built so a reader can click the metrics I talk about instead of taking my word for them.</p></article>
       <article class="panel proj"><h3>Healthcare lakehouse</h3><p class="stack">Databricks · AWS S3 · PySpark · Spark SQL · Unity Catalog</p><p>A medallion lakehouse on Synthea EHR and FHIR data: Synthea → S3 → Databricks Auto Loader → bronze → silver → gold → analytics. Patient, encounter and account structures, PySpark transformations, Spark SQL, data-quality checks, and 30-day readmission, ED revisit, denial-rate and A/R-day calculations under Unity Catalog governance.</p></article>
       <article class="panel proj"><h3>Cloud healthcare data pipeline</h3><p class="stack">AWS S3 · Azure Data Factory · Snowflake · Python</p><p>A parameterized Data Factory pipeline ingesting synthetic healthcare data from S3 into Snowflake, with retries and failure handling. Encounters and claims modelled as star-schema reporting tables; pandas row-count, duplicate and null-key checks gate each publish.</p></article>
       <article class="panel proj"><h3>FHIR quality measures dashboard</h3><p class="stack">Python · FHIR R4 · SQL Server · dbt · Power BI</p><p>Synthea FHIR resources parsed into SQL Server, dbt staging and mart models with data-quality tests, SQL-based HbA1c quality-measure logic and Power BI reporting. The measure SQL below comes from this work.</p></article>
