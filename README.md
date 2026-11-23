@@ -1,10 +1,12 @@
 # jagadish-stack-git.github.io
 
-My site, served by GitHub Pages from `main`. No build step.
+My professional site, served by GitHub Pages from `main`. No build step, no JavaScript.
 
-- `index.html` is the page.
-- `app.css` is the look.
-- `data.js` holds the Clarity tuning log behind the sortable table.
-- `app.js` draws the carelake charts from that project's published feed, and wires the tuning log, the tool chooser and the SQL tabs. The dashboards live in their own repo, opsboard, embedded here.
+- `index.html` and `site.css` are the site.
+- `resume.html` is my résumé, laid out for US Letter; `resume.pdf` is rendered from it.
 
-Edit, commit, push. Pages redeploys in about a minute.
+To refresh the PDF after editing `resume.html` (Windows, Edge):
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\resume.pdf" "file:///$($PWD -replace '\','/')/resume.html"
+```
