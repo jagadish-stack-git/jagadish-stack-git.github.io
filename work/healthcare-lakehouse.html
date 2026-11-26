@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare lakehouse · Jagadish Reddy</title>
+<meta name="description" content="A medallion lakehouse on synthetic EHR and FHIR data, built to answer the revenue-cycle and quality questions I report on at work.">
+<meta property="og:title" content="Healthcare lakehouse · Jagadish Reddy">
+<meta property="og:description" content="A medallion lakehouse on synthetic EHR and FHIR data, built to answer the revenue-cycle and quality questions I report on at work.">
+<meta property="og:image" content="https://jagadish-stack-git.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css?v=20261126">
+<script>try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="bar scrolled">
+  <div class="wrap bar-row">
+    <a class="brand" href="../" aria-label="Jagadish Reddy, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 18h5l2.5-6 4 11 3-8 2 3H28"/></svg></span>
+      <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
+    </a>
+    <nav class="links" aria-label="Back"><a href="../#work">← All work</a></nav>
+    <div class="bar-tools"><a class="btn amber small" href="../resume.pdf">Résumé</a></div>
+  </div>
+</header>
+<main class="wrap post">
+  <p class="eyebrow">Data engineering · Databricks · write-up</p>
+  <h1 class="post-title">Healthcare lakehouse</h1>
+  <p class="lead">A medallion lakehouse on synthetic EHR and FHIR data, built to answer the revenue-cycle and quality questions I report on at work.</p>
+  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code is not public; I am happy to walk through it in an interview.</p>
+  <ol class="post-flow" aria-label="Architecture"><li>Synthea</li><li>AWS S3</li><li>Auto Loader</li><li>Bronze</li><li>Silver</li><li>Gold</li><li>Analytics</li></ol>
+  <section class="post-section"><h2>Why I built it</h2><p>My reporting work starts from Clarity and Caboodle. I wanted to build the same kind of curated, governed analytics layer from raw clinical data myself, on a platform many health systems are moving toward.</p></section>
+  <section class="post-section"><h2>What I built</h2><ul><li>Synthetic Synthea EHR and FHIR data landed in AWS S3 and ingested with Databricks Auto Loader into a bronze layer.</li><li>PySpark transformations into silver patient, encounter and account-oriented structures, with data-quality checks between layers.</li><li>Gold tables and Spark SQL analytics for 30-day readmission, ED revisit, denial rate and A/R days.</li><li>Unity Catalog governance concepts applied to the layers: ownership, permissions and lineage.</li></ul></section>
+  <section class="post-section"><h2>What it shows</h2><p>The measures I build in Clarity SQL and Power BI, rebuilt from raw records, including the layer-by-layer checks that keep them trustworthy.</p></section>
+  <section class="post-section"><h2>Stack</h2><p class="chips"><span>Databricks</span><span>AWS S3</span><span>Auto Loader</span><span>PySpark</span><span>Spark SQL</span><span>Unity Catalog</span></p></section>
+  <p class="post-back"><a class="btn ghost" href="../#work">← Back to all work</a><a class="btn teal" href="mailto:jagadishreddy0099@gmail.com">Ask me about it</a></p>
+</main>
+<footer class="foot wrap"><span>© 2026 Jagadish Reddy</span><span><a href="../">Home</a> · <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></span></footer>
+</body>
+</html>

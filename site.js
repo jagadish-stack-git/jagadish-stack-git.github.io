@@ -30,9 +30,6 @@
   onScroll();
 
   /* clock + year */
-  const clock = $("#clock");
-  const tick = () => { clock.textContent = new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
-  tick(); setInterval(tick, 30000);
   $("#year").textContent = new Date().getFullYear();
 
   /* reveal + counters */
@@ -125,6 +122,8 @@
       const s = await r.json(), c = s.counts || {}, t = s.dbt || {};
       setStat(row, "patients", fmt(c.patients));
       setStat(row, "tests", t.tests ? `${t.tests_ok}/${t.tests}` : "–");
+      const warn = $('[data-k="warnlink"]', row);
+      if (warn && t.tests_warn) { warn.textContent = `${t.tests_warn} known privacy warning ↗`; warn.hidden = false; warn.title = "k-anonymity floor: expected on small weekly cohorts; see the carelake README"; }
       setStat(row, "rejects", fmt(c.rejects));
       const liveTests = $('[data-live="tests"]');
       if (liveTests && t.tests) liveTests.textContent = t.tests;

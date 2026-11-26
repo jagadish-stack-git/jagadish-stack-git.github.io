@@ -344,3 +344,45 @@ h3 { color: var(--ink); letter-spacing: -.015em; }
   .js .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- 2026-11 fixes ---------- */
+.stop { margin-left: -.09em; }
+.epic-access { margin: 18px 0 0; max-width: 62ch; font-size: 13.5px; color: var(--muted); padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.epic-access b { color: var(--ink); margin-right: 6px; }
+.warnlink { display: block; color: var(--amber-ink); text-decoration: none; font-size: 11px; }
+.warnlink:hover { text-decoration: underline; }
+.writeups-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow); }
+.writeups-list ul { list-style: none; margin: 0; padding: 0; }
+.writeups-list li + li { border-top: 1px solid var(--line); }
+.writeups-list a { display: grid; grid-template-columns: 220px 1fr auto; gap: 16px; align-items: baseline; padding: 12px 0; text-decoration: none; color: var(--text); }
+.writeups-list a:hover b { color: var(--teal); }
+.writeups-list b { color: var(--ink); font-size: 15px; }
+.writeups-list span { font-size: 14px; color: var(--muted); }
+.writeups-list em { font: 400 12px var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.scope { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--teal-soft); }
+.scope dt { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--teal-ink); }
+.scope dd { margin: 2px 0 0; font-size: 14px; color: var(--ink); }
+.steps { grid-template-columns: repeat(4, 1fr); }
+.job.edu-entry::before { border-color: var(--plum); }
+.job.edu-entry .job-body p { color: var(--muted); }
+.toolkit-note { margin: 0 0 18px; padding: 14px 18px; border-radius: 14px; background: var(--amber-soft); color: var(--text); font-size: 14.5px; max-width: 90ch; }
+.toolkit-note b { color: var(--amber-ink); margin-right: 6px; }
+@media (max-width: 720px) {
+  .writeups-list a { grid-template-columns: 1fr; gap: 2px; }
+  .scope { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- write-up pages ---------- */
+.post { max-width: 860px; padding-top: 56px; padding-bottom: 40px; }
+.post-title { font-size: clamp(34px, 4.6vw, 52px); margin: 0 0 16px; }
+.post-note { font-size: 14px; color: var(--muted); background: var(--amber-soft); border-radius: 12px; padding: 12px 16px; margin: 0 0 28px; }
+.post-flow { list-style: none; margin: 0 0 12px; padding: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.post-flow li { font: 500 13px var(--mono); padding: 8px 12px; border-radius: 10px; background: var(--teal-soft); color: var(--teal-ink); }
+.post-flow li:not(:last-child)::after { content: "→"; margin-left: 10px; color: var(--amber); }
+.post-section { margin-top: 34px; }
+.post-section h2 { font-size: 22px; color: var(--ink); letter-spacing: -.02em; margin: 0 0 10px; }
+.post-section p, .post-section li { font-size: 16.5px; }
+.post-section ul { padding-left: 20px; margin: 0; }
+.post-section li { margin: 6px 0; }
+.post-back { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }

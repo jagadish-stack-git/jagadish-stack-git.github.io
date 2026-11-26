@@ -8,11 +8,20 @@
 <meta property="og:title" content="Jagadish Reddy · Senior Epic BI Developer">
 <meta property="og:description" content="Epic data, made trustworthy for the people who run the hospital. Revenue cycle, clinical and patient-access analytics.">
 <meta property="og:type" content="profile">
+<meta property="og:url" content="https://jagadish-stack-git.github.io/">
+<meta property="og:image" content="https://jagadish-stack-git.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jagadish Reddy, Senior Epic BI Developer: Epic data, made trustworthy for the people who run the hospital">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jagadish Reddy · Senior Epic BI Developer">
+<meta name="twitter:description" content="Epic Clarity, Caboodle and Cogito reporting for revenue-cycle, clinical and patient-access teams.">
+<meta name="twitter:image" content="https://jagadish-stack-git.github.io/img/og.png">
 <meta name="theme-color" content="#0e7c72">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261126">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -26,7 +35,7 @@
       <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#focus">Focus</a><a href="#work">Work</a><a href="#stories">Stories</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#focus">Focus</a><a href="#stories">Stories</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
     <div class="bar-tools">
       <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -40,18 +49,15 @@
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="avail"><span class="dot"></span>Open to Epic BI and healthcare analytics roles · remote, hybrid or on-site in the US</p>
-      <div class="who">
-        <span class="avatar"><img src="img/portrait.jpg" alt="" width="56" height="56" onerror="this.remove()"><b>JR</b></span>
-        <span><b>Jagadish Reddy</b><small>Senior Epic BI Developer · AdventHealth</small></span>
-      </div>
-      <h1>Epic data, made <mark>trustworthy</mark> for the people who run the hospital.</h1>
+      <h1>Epic data, made <mark>trustworthy</mark> for the people who run the hospital<span class="stop">.</span></h1>
       <p class="lead">Nearly five years in healthcare analytics across a hospital system, a health plan and healthcare consulting. I build reporting on Clarity, Caboodle and Cogito, deliver it through Reporting Workbench, Radar, SlicerDicer and Power BI, and validate every number with SQL and Python before a revenue-cycle, clinical or patient-access leader acts on it.</p>
       <p class="cta"><a class="btn teal" href="#work">See my work</a><a class="btn ghost" href="resume.pdf">Download résumé</a><a class="btn ghost" href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></p>
       <p class="employers"><span>Experience at</span><b>AdventHealth</b><i>·</i><b>Humana</b><i>·</i><b>Accenture</b></p>
+      <p class="epic-access"><b>Epic access</b> Hands-on in production Epic through AdventHealth (2024 – present) and an Accenture healthcare client (2020 – 2021). Not yet Epic-certified; Epic certification is sponsored by an employer.</p>
     </div>
 
     <aside class="live-panel" aria-label="Live status of my projects">
-      <header><span class="live-badge"><i></i>Live</span><b>Systems I run</b><time id="clock"></time></header>
+      <header><span class="live-badge"><i></i>Live</span><b>Side projects · live · synthetic data</b></header>
       <div class="live-row" id="row-ops">
         <div class="live-top"><a href="https://jagadish-stack-git.github.io/opsboard/" rel="noopener">opsboard</a><span class="state" data-state="loading">reading…</span></div>
         <p class="live-line">Revenue-cycle scorecard and patient-access explorer</p>
@@ -61,10 +67,10 @@
       <div class="live-row" id="row-care">
         <div class="live-top"><a href="https://jagadish-stack-git.github.io/carelake/" rel="noopener">carelake</a><span class="state" data-state="loading">reading…</span></div>
         <p class="live-line">FHIR lakehouse with tested Safe Harbor de-identification</p>
-        <div class="live-stats"><div><b data-k="patients">–</b><small>synthetic patients</small></div><div><b data-k="tests">–</b><small>dbt tests passing</small></div><div><b data-k="rejects">–</b><small>rows rejected</small></div></div>
+        <div class="live-stats"><div><b data-k="patients">–</b><small>synthetic patients</small></div><div><b data-k="tests">–</b><small>dbt tests passing<a class="warnlink" data-k="warnlink" href="https://github.com/jagadish-stack-git/carelake#what-scrubbing-leaves-behind" rel="noopener" hidden></a></small></div><div><b data-k="rejects">–</b><small>rows rejected</small></div></div>
         <svg class="spark plum" viewBox="0 0 240 40" preserveAspectRatio="none" aria-label="Lift of the top chronic-condition pairs"></svg>
       </div>
-      <footer>Read from each project's own published data when this page opens.</footer>
+      <footer>Personal projects on synthetic data, separate from my employment. Figures are read from each project's own published data when this page opens.</footer>
     </aside>
   </section>
 
@@ -80,7 +86,7 @@
   <section id="focus" class="wrap section reveal">
     <div class="section-head">
       <p class="eyebrow">What I do</p>
-      <h2>Epic BI across the three parts of a hospital that live on their numbers.</h2>
+      <h2>Epic BI across the three parts of a hospital that live on their numbers<span class="stop">.</span></h2>
       <p>My primary work is Epic BI: Clarity, Caboodle, Cogito, Reporting Workbench, Radar and SlicerDicer, with SQL, Power BI, Python and SSIS around them. My role has also grown into selected hands-on Cadence configuration.</p>
     </div>
     <div class="focus-grid">
@@ -122,7 +128,7 @@
   <section id="flow" class="wrap section reveal">
     <div class="section-head center">
       <p class="eyebrow">Where I work</p>
-      <h2>From a click in Epic to a decision in a meeting.</h2>
+      <h2>From a click in Epic to a decision in a meeting<span class="stop">.</span></h2>
       <p>Most reporting problems are not in the dashboard. They start upstream, so I work the whole path.</p>
     </div>
     <ol class="flow">
@@ -136,11 +142,77 @@
     </ol>
   </section>
 
+  <!-- ================= stories ================= -->
+  <section id="stories" class="wrap section reveal">
+    <div class="section-head">
+      <p class="eyebrow">Stories from the job</p>
+      <h2>Three problems from AdventHealth, and how they ended<span class="stop">.</span></h2>
+    </div>
+    <div class="stories">
+      <div class="story-tabs" role="tablist" aria-label="Stories">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><small>Clarity SQL</small>Twelve-minute queries</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><small>Release validation</small>Upgrades without surprises</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><small>Tool choice</small>Not every request is SQL</button>
+      </div>
+
+      <article class="story" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="story-text">
+          <h3>Nine high-use Clarity queries averaged about twelve minutes.</h3>
+          <p><b>What I did.</b> Reworked them one at a time: CTE refactoring, join tuning, filters moved to the earliest step, query restructuring and execution-plan review where it earned its keep. Before each swap I compared the new result set with the old one so the business answer stayed identical.</p>
+          <p><b>Result.</b> Average runtime fell from about 12 minutes to 5. The reporting that depended on them stopped being the slow part of the morning.</p>
+        </div>
+        <div class="story-visual">
+          <div class="race">
+            <div class="lane"><span>Before</span><div class="track"><i class="before" style="--w:100%"></i></div><b>≈ 12 min</b></div>
+            <div class="lane"><span>After</span><div class="track"><i class="after" style="--w:42%"></i></div><b>≈ 5 min</b></div>
+          </div>
+          <p class="visual-note">Average across nine queries · results verified unchanged</p>
+        </div>
+      </article>
+
+      <article class="story" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div class="story-text">
+          <h3>Epic releases move reporting logic, ETL and metrics.</h3>
+          <p><b>What I did.</b> Automated validation in Python with pandas and pyodbc: row counts, null and duplicate checks, key-level reconciliation, and source-to-downstream comparison of Clarity extracts, Caboodle tables and Power BI datasets, run before and after each change.</p>
+          <p><b>Result.</b> 24 production reports validated through release and upgrade activity, with SQL, ETL, metric and workflow discrepancies caught before users saw them.</p>
+        </div>
+        <div class="story-visual">
+          <ul class="checks">
+            <li>Row counts, source vs target</li>
+            <li>Null and duplicate checks</li>
+            <li>Key-level reconciliation</li>
+            <li>Clarity vs Caboodle vs Power BI</li>
+            <li>Before vs after the release</li>
+          </ul>
+          <p class="visual-note">24 production reports · every release cycle</p>
+        </div>
+      </article>
+
+      <article class="story" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div class="story-text">
+          <h3>"I need a report" can mean six different things.</h3>
+          <p><b>What I did.</b> Match the tool to who uses the output, how fresh it must be and how they interact with it, instead of defaulting to SQL. Six manually maintained Excel reports moved to Radar and Power BI under that rule; patient-access questions went to Cogito and SlicerDicer.</p>
+          <p><b>Result.</b> 32 Reporting Workbench reports and 17 Clarity extracts, each where it belongs, and less rework when the next request arrives.</p>
+        </div>
+        <div class="story-visual">
+          <div class="toolgrid">
+            <div><b>Reporting Workbench</b><span>worklists in Epic, right now</span></div>
+            <div><b>Radar</b><span>KPIs on an Epic dashboard</span></div>
+            <div><b>SlicerDicer</b><span>self-service exploration</span></div>
+            <div><b>Clarity SQL</b><span>detailed history</span></div>
+            <div><b>Caboodle</b><span>reusable analytics datasets</span></div>
+            <div><b>Power BI</b><span>trends for leadership</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ================= work ================= -->
   <section id="work" class="wrap section reveal">
     <div class="section-head">
       <p class="eyebrow">Work you can open</p>
-      <h2>Two live projects, three write-ups.</h2>
+      <h2>Two live projects, led by opsboard<span class="stop">.</span></h2>
       <p>Built in my own time on synthetic healthcare data, separate from my employment. The cloud platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture.</p>
     </div>
 
@@ -204,94 +276,14 @@
       </div>
     </article>
 
-    <div class="writeups">
-      <article class="writeup reveal">
-        <span class="w-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-        <p class="project-tag">Write-up</p>
-        <h3>Healthcare lakehouse</h3>
-        <p>A medallion lakehouse on Synthea EHR and FHIR data: S3 → Auto Loader → bronze → silver → gold, with readmission, ED revisit, denial-rate and A/R-day calculations under Unity Catalog.</p>
-        <p class="chips small"><span>Databricks</span><span>PySpark</span><span>Spark SQL</span><span>Unity Catalog</span></p>
-      </article>
-      <article class="writeup reveal">
-        <span class="w-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg></span>
-        <p class="project-tag">Write-up</p>
-        <h3>Cloud healthcare data pipeline</h3>
-        <p>A parameterized Azure Data Factory pipeline loading synthetic healthcare data from S3 into Snowflake, with retries, failure handling and pandas data-quality gates.</p>
-        <p class="chips small"><span>Azure Data Factory</span><span>Snowflake</span><span>AWS S3</span><span>Python</span></p>
-      </article>
-      <article class="writeup reveal">
-        <span class="w-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-        <p class="project-tag">Write-up</p>
-        <h3>FHIR quality measures</h3>
-        <p>FHIR resources parsed into SQL Server, dbt staging and marts with tests, and HbA1c measure logic written as explicit numerator, denominator and exclusion tables.</p>
-        <p class="chips small"><span>FHIR R4</span><span>SQL Server</span><span>dbt</span><span>Power BI</span></p>
-      </article>
+    <div class="writeups-list reveal">
+      <p class="eyebrow small">Earlier hands-on projects · write-ups</p>
+      <ul>
+        <li><a href="work/healthcare-lakehouse.html"><b>Healthcare lakehouse</b><span>Medallion lakehouse on Synthea data with readmission, ED revisit, denial-rate and A/R-day logic</span><em>Databricks · PySpark · Unity Catalog</em></a></li>
+        <li><a href="work/cloud-healthcare-pipeline.html"><b>Cloud healthcare data pipeline</b><span>Parameterized ingestion from S3 to Snowflake with retries and data-quality gates</span><em>Azure Data Factory · Snowflake</em></a></li>
+        <li><a href="work/fhir-quality-measures.html"><b>FHIR quality measures</b><span>HbA1c measure logic with auditable numerator, denominator and exclusion tables</span><em>FHIR R4 · SQL Server · dbt · Power BI</em></a></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- ================= stories ================= -->
-  <section id="stories" class="wrap section reveal">
-    <div class="section-head">
-      <p class="eyebrow">Stories from the job</p>
-      <h2>Three problems from AdventHealth, and how they ended.</h2>
-    </div>
-    <div class="stories">
-      <div class="story-tabs" role="tablist" aria-label="Stories">
-        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><small>Clarity SQL</small>Twelve-minute queries</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><small>Release validation</small>Upgrades without surprises</button>
-        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><small>Tool choice</small>Not every request is SQL</button>
-      </div>
-
-      <article class="story" role="tabpanel" id="p1" aria-labelledby="t1">
-        <div class="story-text">
-          <h3>Nine high-use Clarity queries averaged about twelve minutes.</h3>
-          <p><b>What I did.</b> Reworked them one at a time: CTE refactoring, join tuning, filters moved to the earliest step, query restructuring and execution-plan review where it earned its keep. Before each swap I compared the new result set with the old one so the business answer stayed identical.</p>
-          <p><b>Result.</b> Average runtime fell from about 12 minutes to 5. The reporting that depended on them stopped being the slow part of the morning.</p>
-        </div>
-        <div class="story-visual">
-          <div class="race">
-            <div class="lane"><span>Before</span><div class="track"><i class="before" style="--w:100%"></i></div><b>≈ 12 min</b></div>
-            <div class="lane"><span>After</span><div class="track"><i class="after" style="--w:42%"></i></div><b>≈ 5 min</b></div>
-          </div>
-          <p class="visual-note">Average across nine queries · results verified unchanged</p>
-        </div>
-      </article>
-
-      <article class="story" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-        <div class="story-text">
-          <h3>Epic releases move reporting logic, ETL and metrics.</h3>
-          <p><b>What I did.</b> Automated validation in Python with pandas and pyodbc: row counts, null and duplicate checks, key-level reconciliation, and source-to-downstream comparison of Clarity extracts, Caboodle tables and Power BI datasets, run before and after each change.</p>
-          <p><b>Result.</b> 24 production reports validated through release and upgrade activity, with SQL, ETL, metric and workflow discrepancies caught before users saw them.</p>
-        </div>
-        <div class="story-visual">
-          <ul class="checks">
-            <li>Row counts, source vs target</li>
-            <li>Null and duplicate checks</li>
-            <li>Key-level reconciliation</li>
-            <li>Clarity vs Caboodle vs Power BI</li>
-            <li>Before vs after the release</li>
-          </ul>
-          <p class="visual-note">24 production reports · every release cycle</p>
-        </div>
-      </article>
-
-      <article class="story" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-        <div class="story-text">
-          <h3>"I need a report" can mean six different things.</h3>
-          <p><b>What I did.</b> Match the tool to who uses the output, how fresh it must be and how they interact with it, instead of defaulting to SQL. Six manually maintained Excel reports moved to Radar and Power BI under that rule; patient-access questions went to Cogito and SlicerDicer.</p>
-          <p><b>Result.</b> 32 Reporting Workbench reports and 17 Clarity extracts, each where it belongs, and less rework when the next request arrives.</p>
-        </div>
-        <div class="story-visual">
-          <div class="toolgrid">
-            <div><b>Reporting Workbench</b><span>worklists in Epic, right now</span></div>
-            <div><b>Radar</b><span>KPIs on an Epic dashboard</span></div>
-            <div><b>SlicerDicer</b><span>self-service exploration</span></div>
-            <div><b>Clarity SQL</b><span>detailed history</span></div>
-            <div><b>Caboodle</b><span>reusable analytics datasets</span></div>
-            <div><b>Power BI</b><span>trends for leadership</span></div>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -299,11 +291,12 @@
   <section id="experience" class="wrap section reveal">
     <div class="section-head">
       <p class="eyebrow">Experience</p>
-      <h2>Consulting, then payer, then hospital.</h2>
+      <h2>Consulting, then payer, then hospital<span class="stop">.</span></h2>
     </div>
     <ol class="steps" aria-label="Career progression">
       <li><b>Accenture</b><span>Healthcare reporting foundation</span></li>
       <li><b>Humana</b><span>Payer analytics, ETL and BI</span></li>
+      <li><b>Saint Louis University</b><span>MS Information Systems</span></li>
       <li class="now"><b>AdventHealth</b><span>Senior Epic BI, plus selected Cadence configuration</span></li>
     </ol>
     <div class="timeline">
@@ -312,12 +305,25 @@
         <div class="job-body">
           <h3>Senior Epic BI Developer <span>AdventHealth · Zephyrhills, Florida · remote</span></h3>
           <p>At AdventHealth, I work as a Senior Epic BI Developer supporting clinical, revenue-cycle and patient-access analytics. My primary work spans Clarity, Caboodle, Cogito, Reporting Workbench, Radar, SlicerDicer, SQL, Power BI, Python validation and SSIS. My responsibilities have also expanded into selected hands-on Epic Cadence configuration and Patient Access workflow support.</p>
+          <dl class="scope">
+            <div><dt>Modules</dt><dd>Resolute HB/PB, Ambulatory, Cadence, OpTime</dd></div>
+            <div><dt>Stakeholders</dt><dd>Revenue-cycle, finance, operations and clinical leaders; scheduling and patient-access teams</dd></div>
+            <div><dt>Works with</dt><dd>Epic application, database and operations teams; departmental analysts</dd></div>
+            <div><dt>Owns</dt><dd>Request intake and KPI definition through SQL, ETL, validation, release testing and production support</dd></div>
+          </dl>
           <div class="job-grid">
             <div><h4>Epic reporting</h4><p>32 Reporting Workbench reports and 17 Clarity SQL extracts for HB/PB, Ambulatory, Cadence and OpTime; nine high-use Clarity queries tuned from about 12 minutes to 5.</p></div>
             <div><h4>Revenue cycle</h4><p>Six manual Excel reports replaced with Radar dashboards and Power BI scorecards for denial rate, A/R days and charge lag.</p></div>
             <div><h4>Patient access and Cadence</h4><p>Cogito and SlicerDicer analysis of scheduling, cancellations, no-shows and capacity; supported visit types, provider templates, scheduling rules and selected decision-tree changes, validated downstream.</p></div>
             <div><h4>Validation, ETL, releases</h4><p>Python reconciliation across Clarity, Caboodle and Power BI; 24 production reports validated through upgrades; seven SSIS packages tuned; Analytics Catalog and Extract Framework content.</p></div>
           </div>
+        </div>
+      </article>
+      <article class="job edu-entry">
+        <div class="job-when">Aug 2022 – May 2024</div>
+        <div class="job-body">
+          <h3>Master of Science in Information Systems <span>Saint Louis University · St. Louis, Missouri</span></h3>
+          <p>Full-time graduate study between Humana and AdventHealth.</p>
         </div>
       </article>
       <article class="job">
@@ -342,15 +348,15 @@
         </div>
       </article>
     </div>
-    <p class="edu"><b>Education</b> Master of Science in Information Systems, Saint Louis University, 2024</p>
   </section>
 
   <!-- ================= skills ================= -->
   <section id="skills" class="wrap section reveal">
     <div class="section-head">
       <p class="eyebrow">Toolkit</p>
-      <h2>What I work with every week.</h2>
+      <h2>What I work with every week<span class="stop">.</span></h2>
     </div>
+    <p class="toolkit-note"><b>Epic access</b> Hands-on in Epic through employment: production access at AdventHealth since 2024, and on an Accenture healthcare client in 2020 – 2021. Not yet Epic-certified; I would welcome an employer-sponsored certification track in Clarity, Caboodle or Cogito.</p>
     <div class="skills">
       <div class="skill teal"><h3>Epic analytics</h3><p class="chips"><span>Clarity</span><span>Caboodle</span><span>Cogito</span><span>Reporting Workbench</span><span>Radar</span><span>SlicerDicer</span><span>Analytics Catalog</span><span>Extract Framework</span></p></div>
       <div class="skill amber"><h3>Epic modules</h3><p class="chips"><span>Resolute HB/PB</span><span>Ambulatory</span><span>Cadence</span><span>OpTime</span></p></div>
@@ -381,6 +387,6 @@
 <footer class="foot wrap"><span>© <span id="year">2026</span> Jagadish Reddy</span><span><a href="https://github.com/jagadish-stack-git" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a> · <a href="resume.pdf">Résumé</a></span></footer>
 
 <script src="https://jagadish-stack-git.github.io/opsboard/data.js" defer></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=20261126" defer></script>
 </body>
 </html>

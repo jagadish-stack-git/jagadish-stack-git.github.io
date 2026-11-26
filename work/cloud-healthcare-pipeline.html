@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud healthcare data pipeline · Jagadish Reddy</title>
+<meta name="description" content="A parameterized pipeline that moves synthetic healthcare data from S3 into Snowflake and refuses to publish what fails its checks.">
+<meta property="og:title" content="Cloud healthcare data pipeline · Jagadish Reddy">
+<meta property="og:description" content="A parameterized pipeline that moves synthetic healthcare data from S3 into Snowflake and refuses to publish what fails its checks.">
+<meta property="og:image" content="https://jagadish-stack-git.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css?v=20261126">
+<script>try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="bar scrolled">
+  <div class="wrap bar-row">
+    <a class="brand" href="../" aria-label="Jagadish Reddy, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 18h5l2.5-6 4 11 3-8 2 3H28"/></svg></span>
+      <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
+    </a>
+    <nav class="links" aria-label="Back"><a href="../#work">← All work</a></nav>
+    <div class="bar-tools"><a class="btn amber small" href="../resume.pdf">Résumé</a></div>
+  </div>
+</header>
+<main class="wrap post">
+  <p class="eyebrow">Data engineering · Azure Data Factory · write-up</p>
+  <h1 class="post-title">Cloud healthcare data pipeline</h1>
+  <p class="lead">A parameterized pipeline that moves synthetic healthcare data from S3 into Snowflake and refuses to publish what fails its checks.</p>
+  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code is not public; I am happy to walk through it in an interview.</p>
+  <ol class="post-flow" aria-label="Architecture"><li>AWS S3</li><li>Azure Data Factory</li><li>Snowflake</li><li>Python checks</li><li>Reporting tables</li></ol>
+  <section class="post-section"><h2>Why I built it</h2><p>At work I maintain SSIS packages and reconcile loads against the source. This project applies the same discipline in a cloud stack: parameterized loads, retries, and validation before publish.</p></section>
+  <section class="post-section"><h2>What I built</h2><ul><li>A parameterized Azure Data Factory pipeline ingesting synthetic healthcare files from AWS S3 into Snowflake.</li><li>Retry and failure handling so a transient error does not leave a half-loaded table.</li><li>Python (pandas) validation of row counts, duplicates and null keys before data moves downstream.</li><li>Encounters and claims modelled into star-schema reporting tables.</li></ul></section>
+  <section class="post-section"><h2>What it shows</h2><p>The reconciliation habit from Humana and AdventHealth, built into the pipeline itself rather than checked by hand afterwards.</p></section>
+  <section class="post-section"><h2>Stack</h2><p class="chips"><span>Azure Data Factory</span><span>Snowflake</span><span>AWS S3</span><span>Python</span><span>pandas</span></p></section>
+  <p class="post-back"><a class="btn ghost" href="../#work">← Back to all work</a><a class="btn teal" href="mailto:jagadishreddy0099@gmail.com">Ask me about it</a></p>
+</main>
+<footer class="foot wrap"><span>© 2026 Jagadish Reddy</span><span><a href="../">Home</a> · <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></span></footer>
+</body>
+</html>

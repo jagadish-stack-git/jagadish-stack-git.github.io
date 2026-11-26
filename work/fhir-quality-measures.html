@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FHIR quality measures · Jagadish Reddy</title>
+<meta name="description" content="Quality-measure logic over FHIR data, written so a clinical lead can ask “which patients?” and get a list, not just a number.">
+<meta property="og:title" content="FHIR quality measures · Jagadish Reddy">
+<meta property="og:description" content="Quality-measure logic over FHIR data, written so a clinical lead can ask “which patients?” and get a list, not just a number.">
+<meta property="og:image" content="https://jagadish-stack-git.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css?v=20261126">
+<script>try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="bar scrolled">
+  <div class="wrap bar-row">
+    <a class="brand" href="../" aria-label="Jagadish Reddy, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 18h5l2.5-6 4 11 3-8 2 3H28"/></svg></span>
+      <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
+    </a>
+    <nav class="links" aria-label="Back"><a href="../#work">← All work</a></nav>
+    <div class="bar-tools"><a class="btn amber small" href="../resume.pdf">Résumé</a></div>
+  </div>
+</header>
+<main class="wrap post">
+  <p class="eyebrow">Analytics engineering · FHIR R4 · write-up</p>
+  <h1 class="post-title">FHIR quality measures</h1>
+  <p class="lead">Quality-measure logic over FHIR data, written so a clinical lead can ask “which patients?” and get a list, not just a number.</p>
+  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code is not public; I am happy to walk through it in an interview.</p>
+  <ol class="post-flow" aria-label="Architecture"><li>FHIR R4 bundles</li><li>Python parser</li><li>SQL Server</li><li>dbt staging</li><li>dbt marts</li><li>Power BI</li></ol>
+  <section class="post-section"><h2>Why I built it</h2><p>Quality measures are where a reporting team gets challenged hardest. I wanted to show measure logic that can be audited line by line, starting from interoperable FHIR data.</p></section>
+  <section class="post-section"><h2>What I built</h2><ul><li>Synthetic Synthea FHIR resources (Patient, Encounter, Condition, Observation) parsed with Python and loaded into SQL Server.</li><li>dbt staging and mart models with uniqueness, not-null and relationship tests.</li><li>HbA1c measure logic in SQL with explicit numerator, denominator and exclusion tables.</li><li>Power BI reporting on the measure results.</li></ul></section>
+  <section class="post-section"><h2>What it shows</h2><p>How FHIR data becomes an analytics-ready dataset, and how I write measure logic that survives an audit.</p></section>
+  <section class="post-section"><h2>Stack</h2><p class="chips"><span>Python</span><span>FHIR R4</span><span>SQL Server</span><span>dbt</span><span>Power BI</span></p></section>
+  <p class="post-back"><a class="btn ghost" href="../#work">← Back to all work</a><a class="btn teal" href="mailto:jagadishreddy0099@gmail.com">Ask me about it</a></p>
+</main>
+<footer class="foot wrap"><span>© 2026 Jagadish Reddy</span><span><a href="../">Home</a> · <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a></span></footer>
+</body>
+</html>

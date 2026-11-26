@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: "Plus Jakarta Sans", sans-serif; color: #fff; position: relative;
+    background: radial-gradient(520px 340px at 1060px 40px, rgba(240, 179, 81, .55), transparent 70%), linear-gradient(135deg, #0a3f3a, #0e7c72 60%, #12625a); }
+  body::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 48px 48px; }
+  .in { position: relative; z-index: 1; padding: 70px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .mark { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.14); display: grid; place-items: center; border: 1px solid rgba(255,255,255,.3); }
+  .mark svg { width: 44px; height: 44px; fill: none; stroke: #f6c26b; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .name { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .role { font: 500 18px "IBM Plex Mono", monospace; color: #cfe9e5; letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+  h1 { font-size: 66px; line-height: 1.04; letter-spacing: -.035em; font-weight: 800; margin: auto 0 26px; max-width: 900px; }
+  h1 mark { color: inherit; background: linear-gradient(transparent 62%, rgba(240, 179, 81, .75) 62%, rgba(240, 179, 81, .75) 92%, transparent 92%); }
+  .foot { display: flex; gap: 14px; align-items: center; font-size: 22px; color: #e9f6f4; font-weight: 700; }
+  .foot i { font-style: normal; color: #f6c26b; }
+  .foot span { font: 500 16px "IBM Plex Mono", monospace; color: #a9d4ce; margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="in">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 32 32"><path d="M4 18h5l2.5-6 4 11 3-8 2 3H28"/></svg></span><div><div class="name">Jagadish Reddy</div><div class="role">Senior Epic BI Developer · Healthcare Analytics</div></div></div>
+  <h1>Epic data, made <mark>trustworthy</mark> for the people who run the hospital<span style="margin-left:-.12em">.</span></h1>
+  <div class="foot">AdventHealth <i>·</i> Humana <i>·</i> Accenture <span>jagadish-stack-git.github.io</span></div>
+</div>
+</body>
+</html>
