@@ -134,11 +134,11 @@
     }
   }
 
-  async function wardflow() {
-    const row = $("#row-ward");
+  async function bedsideToBilling() {
+    const row = $("#row-btb");
     if (!row) return;
     try {
-      const r = await fetch("https://jagadish-stack-git.github.io/wardflow/data/run.json", { cache: "no-store" });
+      const r = await fetch("https://jagadish-stack-git.github.io/bedside-to-billing/data/run.json", { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
       const s = await r.json(), gate = s.gate || [];
       setStat(row, "gate", `${gate.filter((g) => g.passed).length}/${gate.length}`);
@@ -155,7 +155,7 @@
   }
 
   carelake();
-  wardflow();
+  bedsideToBilling();
   if (window.OPSBOARD) opsboard();
   else addEventListener("load", opsboard);
 })();

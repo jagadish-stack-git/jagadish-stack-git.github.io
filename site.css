@@ -400,7 +400,7 @@ h3 { color: var(--ink); letter-spacing: -.015em; }
 @media (max-width: 1020px) { .project-skills { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .project-skills { grid-template-columns: 1fr; } }
 
-/* ---------- wardflow (amber) ---------- */
+/* ---------- bedside-to-billing (amber) ---------- */
 .project.amber { background: linear-gradient(160deg, var(--amber-soft), var(--surface) 70%); }
 .project.amber h3 a:hover { color: var(--amber-ink); }
 .project.amber .tiles b { color: var(--amber-ink); }
