@@ -134,7 +134,28 @@
     }
   }
 
+  async function wardflow() {
+    const row = $("#row-ward");
+    if (!row) return;
+    try {
+      const r = await fetch("https://jagadish-stack-git.github.io/wardflow/data/run.json", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const s = await r.json(), gate = s.gate || [];
+      setStat(row, "gate", `${gate.filter((g) => g.passed).length}/${gate.length}`);
+      const gross = (s.payer_type || []).reduce((a, p) => a + p.gross, 0);
+      setStat(row, "gross", "$" + fmt(gross / 1000, 0) + "k");
+      setStat(row, "alerts", fmt((s.counts || {})["gold.vitals_alerts"]));
+      sparkBars($(".spark", row), (s.weekly || []).map((w) => w.gross));
+      const when = new Date(String(s.last_ingest).replace(" ", "T").replace(/(\.\d+)?$/, "Z"));
+      const day = Number.isNaN(+when) ? "" : when.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
+      setState(row, day ? `last run ${day}` : "last run", gate.length > 0 && gate.every((g) => g.passed));
+    } catch (e) {
+      setState(row, "not reachable", false);
+    }
+  }
+
   carelake();
+  wardflow();
   if (window.OPSBOARD) opsboard();
   else addEventListener("load", opsboard);
 })();

@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=20261127">
+<link rel="stylesheet" href="site.css?v=20261128">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -69,6 +69,12 @@
         <p class="live-line">FHIR lakehouse with tested Safe Harbor de-identification</p>
         <div class="live-stats"><div><b data-k="patients">–</b><small>synthetic patients</small></div><div><b data-k="tests">–</b><small>dbt tests passing<a class="warnlink" data-k="warnlink" href="https://github.com/jagadish-stack-git/carelake#what-scrubbing-leaves-behind" rel="noopener" hidden></a></small></div><div><b data-k="rejects">–</b><small>rows rejected</small></div></div>
         <svg class="spark plum" viewBox="0 0 240 40" preserveAspectRatio="none" aria-label="Lift of the top chronic-condition pairs"></svg>
+      </div>
+      <div class="live-row" id="row-ward">
+        <div class="live-top"><a href="https://jagadish-stack-git.github.io/wardflow/" rel="noopener">wardflow</a><span class="state" data-state="loading">reading…</span></div>
+        <p class="live-line">Databricks lakehouse with a quality gate that can fail</p>
+        <div class="live-stats"><div><b data-k="gate">–</b><small>gate checks passed</small></div><div><b data-k="gross">–</b><small>charges, payer on the service date</small></div><div><b data-k="alerts">–</b><small>bedside alerts</small></div></div>
+        <svg class="spark amber" viewBox="0 0 240 40" preserveAspectRatio="none" aria-label="Weekly gross charges"></svg>
       </div>
       <footer>Personal projects on synthetic data, separate from my employment. Figures are read from each project's own published data when this page opens.</footer>
     </aside>
@@ -212,7 +218,7 @@
   <section id="work" class="wrap section reveal">
     <div class="section-head">
       <p class="eyebrow">Work you can open</p>
-      <h2>Two live projects, led by opsboard<span class="stop">.</span></h2>
+      <h2>Three live projects, led by opsboard<span class="stop">.</span></h2>
       <p>Built in my own time on synthetic healthcare data, separate from my employment. The cloud platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture.</p>
     </div>
 
@@ -276,10 +282,39 @@
       </div>
     </article>
 
+    <article class="project amber reveal">
+      <div class="project-head">
+        <div>
+          <p class="project-tag">Data engineering · Databricks · revenue cycle</p>
+          <h3><a href="https://jagadish-stack-git.github.io/wardflow/" rel="noopener">wardflow</a></h3>
+          <p class="project-pitch">The morning numbers a hospital asks for, with the payer right on every charge.</p>
+        </div>
+        <p class="project-actions"><a class="btn amber" href="https://jagadish-stack-git.github.io/wardflow/" rel="noopener">Open wardflow</a><a class="btn ghost" href="https://github.com/jagadish-stack-git/wardflow" rel="noopener">Source</a></p>
+      </div>
+      <div class="project-body">
+        <div class="project-side">
+          <p class="chips"><span>Databricks</span><span>Lakeflow pipelines</span><span>Delta Lake</span><span>Unity Catalog</span><span>Auto Loader</span><span>PySpark</span><span>Spark SQL</span></p>
+          <div class="tiles">
+            <div><b>8 / 8</b><span>quality-gate checks passed, each proven able to fail</span></div>
+            <div><b>$20,766</b><span>in charges a current-record join would bill to the wrong payer</span></div>
+            <div><b>5</b><span>ingestion techniques in one 8-task job</span></div>
+          </div>
+        </div>
+        <a class="frame" href="https://jagadish-stack-git.github.io/wardflow/" rel="noopener" aria-label="Open wardflow">
+          <span class="frame-bar"><i></i><i></i><i></i><em>jagadish-stack-git.github.io/wardflow</em></span>
+          <img src="img/wardflow.webp" width="1280" height="800" alt="wardflow results page: the morning numbers a hospital asks for, with quality gate 8 of 8 passed, gross charges, expected reimbursement, no-show rate, bedside alerts and patients" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <div class="pao">
+        <div><h4>Problem</h4><p>When a patient changes insurance, a report joined to today's record moves every past charge to the new plan, and last month's expected reimbursement changes after the books close.</p></div>
+        <div><h4>Approach</h4><p>Bronze to gold on Databricks with Lakeflow: SCD Type 2 patients, a point-in-time payer join, quarantine tables, identifiers stopped at bronze, and a re-runnable incremental load.</p></div>
+        <div><h4>Outcome</h4><p>Revenue by payer, provider no-show rates, abnormal labs by cohort and bedside alerts, published only after an eight-check quality gate passes.</p></div>
+      </div>
+    </article>
+
     <div class="writeups-list reveal">
-      <p class="eyebrow small">More hands-on projects</p>
+      <p class="eyebrow small">Earlier hands-on projects · write-ups</p>
       <ul>
-        <li><a href="https://github.com/jagadish-stack-git/wardflow" rel="noopener"><b>wardflow</b><span>Hospital operations lakehouse: point-in-time payer attribution, re-runnable incremental loads, a quality gate that can fail</span><em>Databricks · Lakeflow · Unity Catalog</em></a></li>
         <li><a href="work/healthcare-lakehouse.html"><b>Healthcare lakehouse</b><span>Medallion lakehouse on Synthea data with readmission, ED revisit, denial-rate and A/R-day logic</span><em>Databricks · PySpark · Unity Catalog</em></a></li>
         <li><a href="work/cloud-healthcare-pipeline.html"><b>Cloud healthcare data pipeline</b><span>Parameterized ingestion from S3 to Snowflake with retries and data-quality gates</span><em>Azure Data Factory · Snowflake</em></a></li>
         <li><a href="work/fhir-quality-measures.html"><b>FHIR quality measures</b><span>HbA1c measure logic with auditable numerator, denominator and exclusion tables</span><em>FHIR R4 · SQL Server · dbt · Power BI</em></a></li>
@@ -396,6 +431,6 @@
 <footer class="foot wrap"><span>© <span id="year">2026</span> Jagadish Reddy</span><span><a href="https://github.com/jagadish-stack-git" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/jagadish-reddy-di/" rel="noopener">LinkedIn</a> · <a href="resume.pdf">Résumé</a></span></footer>
 
 <script src="https://jagadish-stack-git.github.io/opsboard/data.js" defer></script>
-<script src="site.js?v=20261126" defer></script>
+<script src="site.js?v=20261128" defer></script>
 </body>
 </html>
