@@ -406,3 +406,49 @@ h3 { color: var(--ink); letter-spacing: -.015em; }
 .project.amber .tiles b { color: var(--amber-ink); }
 .project.amber .pao h4 { color: var(--amber-ink); }
 .spark.amber rect { fill: color-mix(in srgb, var(--amber) 75%, transparent); }
+
+/* ---------- Resume button: pulses twice on load (WCAG 2.2.2: under 5 s), again on hover/focus ---------- */
+@keyframes resume-ring {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--amber) 60%, transparent), 0 8px 20px -10px var(--amber); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--amber) 0%, transparent), 0 8px 20px -10px var(--amber); }
+}
+@keyframes resume-glow {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 0%, transparent), 0 8px 20px -10px var(--amber); filter: brightness(1); }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 70%, transparent), 0 8px 20px -10px var(--amber); filter: brightness(1.08); }
+}
+.btn.blink { animation: resume-ring 2.2s ease-in-out 0.6s 2; }
+.btn.blink:hover, .btn.blink:focus-visible { animation: resume-ring 1.4s ease-in-out 1; }
+/* animations turned off in the OS: same attention cue as a glow that fades in place, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .btn.blink { animation: resume-glow 2.2s ease-in-out 0.6s 2 !important; }
+  .btn.blink:hover, .btn.blink:focus-visible { animation: resume-glow 1.4s ease-in-out 1 !important; }
+}
+html.no-motion .btn.blink { animation: resume-glow 2.2s ease-in-out 0.6s 2 !important; }
+html.no-motion .btn.blink:hover, html.no-motion .btn.blink:focus-visible { animation: resume-glow 1.4s ease-in-out 1 !important; }
+/* ---------- write-up architecture diagram ---------- */
+.arch { margin: 0 0 8px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.arch figcaption { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.arch-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 26px; }
+.arch-col { position: relative; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-width: 0; }
+.arch-col:not(:last-child)::after { content: "→"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--amber); font-weight: 700; }
+.arch-col h3 { margin: 0 0 8px; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--teal-ink); }
+.arch-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.arch-col li { font-size: 13px; line-height: 1.35; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.arch-checks { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 26px; margin-top: 10px; }
+.arch-checks span { font: 500 11.5px var(--mono); color: var(--amber-ink); background: var(--amber-soft); border-radius: 8px; padding: 6px 8px; text-align: center; }
+.arch-checks span:empty { visibility: hidden; }
+.arch-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.related { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 18px 20px; border-radius: var(--radius); background: var(--teal-soft); }
+.related p { margin: 0; flex: 1 1 320px; }
+.related .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.post-section h3 { font-size: 17px; color: var(--ink); margin: 18px 0 6px; }
+.def { display: grid; grid-template-columns: 180px 1fr; gap: 6px 18px; margin: 0; }
+.def dt { font-weight: 700; color: var(--ink); }
+.def dd { margin: 0; }
+@media (max-width: 760px) {
+  .arch-row, .arch-checks { grid-auto-flow: row; grid-auto-columns: auto; gap: 22px; }
+  .arch-col:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%); }
+  .arch-checks { gap: 8px; }
+  .def { grid-template-columns: 1fr; }
+  .def dd { margin-bottom: 8px; }
+}

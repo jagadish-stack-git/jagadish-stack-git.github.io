@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=20261128b">
+<link rel="stylesheet" href="../site.css?v=20261128d">
 <script>try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -24,18 +24,31 @@
       <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
     </a>
     <nav class="links" aria-label="Back"><a href="../#work">← All work</a></nav>
-    <div class="bar-tools"><a class="btn amber small" href="../resume.pdf">Résumé</a></div>
+    <div class="bar-tools"><a class="btn amber small blink" href="../resume.pdf">Resume</a></div>
   </div>
 </header>
 <main class="wrap post">
   <p class="eyebrow">Analytics engineering · FHIR R4 · write-up</p>
   <h1 class="post-title">FHIR quality measures</h1>
   <p class="lead">Quality-measure logic over FHIR data, written so a clinical lead can ask “which patients?” and get a list, not just a number.</p>
-  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code is not public; I am happy to walk through it in an interview.</p>
-  <ol class="post-flow" aria-label="Architecture"><li>FHIR R4 bundles</li><li>Python parser</li><li>SQL Server</li><li>dbt staging</li><li>dbt marts</li><li>Power BI</li></ol>
-  <section class="post-section"><h2>Why I built it</h2><p>Quality measures are where a reporting team gets challenged hardest. I wanted to show measure logic that can be audited line by line, starting from interoperable FHIR data.</p></section>
-  <section class="post-section"><h2>What I built</h2><ul><li>Synthetic Synthea FHIR resources (Patient, Encounter, Condition, Observation) parsed with Python and loaded into SQL Server.</li><li>dbt staging and mart models with uniqueness, not-null and relationship tests.</li><li>HbA1c measure logic in SQL with explicit numerator, denominator and exclusion tables.</li><li>Power BI reporting on the measure results.</li></ul></section>
-  <section class="post-section"><h2>What it shows</h2><p>How FHIR data becomes an analytics-ready dataset, and how I write measure logic that survives an audit.</p></section>
+  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code for this one is not public; I am happy to walk through it in an interview, and the related project below is public.</p>
+  <figure class="arch" aria-label="Architecture"><figcaption>Architecture</figcaption><div class="arch-row"><div class="arch-col"><h3>Source</h3><ul><li>Synthea FHIR R4 bundles: Patient, Encounter, Condition, Observation</li></ul></div><div class="arch-col"><h3>Parse</h3><ul><li>Python flattens each resource</li><li>keeps resource IDs and references</li></ul></div><div class="arch-col"><h3>Load</h3><ul><li>SQL Server raw tables</li></ul></div><div class="arch-col"><h3>dbt</h3><ul><li>staging: one typed row per resource</li><li>marts: denominator, exclusions, numerator</li></ul></div><div class="arch-col"><h3>Report</h3><ul><li>Power BI: the rate, and the patients behind it</li></ul></div></div><div class="arch-checks" aria-label="Checks between layers"><span></span><span></span><span></span><span>unique, not null, relationships</span><span></span></div><p class="arch-note">Every patient in the rate can be traced to the FHIR resources that put them there.</p></figure>
+  <section class="post-section"><h2>Why I built it</h2><p>Quality measures are where a reporting team gets challenged hardest. When a clinical lead disputes a rate, the answer has to be a list of patients and the reason each one counts. I wanted measure logic that can be audited line by line, starting from interoperable FHIR data.</p></section>
+  <section class="post-section"><h2>Why three tables instead of one query</h2><p>A single query that returns one percentage is impossible to argue with, which is the problem. I split the measure into a denominator table, an exclusions table and a numerator table, one row per patient each, with the reason they qualify. The rate is computed last, from those tables, so every number on the report has a patient list behind it.</p></section>
+  <section class="post-section"><h2>The measure, in plain words</h2>
+    <dl class="def">
+      <dt>Denominator</dt><dd>Adults with a diabetes diagnosis (Condition) and a qualifying visit (Encounter) in the measurement period.</dd>
+      <dt>Exclusions</dt><dd>Patients the measure should not count, recorded with the reason, and removed before the numerator is checked.</dd>
+      <dt>Numerator</dt><dd>Patients whose most recent HbA1c result (Observation) in the period meets the measure's threshold.</dd>
+    </dl>
+    <p>It follows the shape of the common HbA1c control measure, simplified for synthetic data; it is not a certified measure implementation.</p>
+  </section>
+  <section class="post-section"><h2>Tests that catch measure bugs</h2><ul>
+    <li>dbt <code>unique</code>, <code>not_null</code> and <code>relationships</code> tests on every staging and mart model.</li>
+    <li>Every numerator patient is also in the denominator.</li>
+    <li>No excluded patient appears in the numerator.</li></ul></section>
+  <section class="post-section"><h2>What I would do differently</h2><p>Add a second measure on the same marts to prove the pattern generalizes, and publish a patient-level drill-through that shows each patient's qualifying records side by side.</p></section>
+  <section class="post-section"><h2>Related public code</h2><div class="related"><p>carelake is public and goes further on the FHIR side: it validates R4 bundles against schemas, removes the HIPAA Safe Harbor identifiers before the curated layer exists, and reports diabetes care gaps by payer class with dbt on DuckDB.</p><p class="btns"><a class="btn teal" href="https://jagadish-stack-git.github.io/carelake/" rel="noopener">Open carelake</a><a class="btn ghost" href="https://github.com/jagadish-stack-git/carelake" rel="noopener">Source on GitHub</a></p></div></section>
   <section class="post-section"><h2>Stack</h2><p class="chips"><span>Python</span><span>FHIR R4</span><span>SQL Server</span><span>dbt</span><span>Power BI</span></p></section>
   <p class="post-back"><a class="btn ghost" href="../#work">← Back to all work</a><a class="btn teal" href="mailto:jagadishreddy0099@gmail.com">Ask me about it</a></p>
 </main>

@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=20261128b">
+<link rel="stylesheet" href="../site.css?v=20261128d">
 <script>try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -24,18 +24,37 @@
       <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
     </a>
     <nav class="links" aria-label="Back"><a href="../#work">← All work</a></nav>
-    <div class="bar-tools"><a class="btn amber small" href="../resume.pdf">Résumé</a></div>
+    <div class="bar-tools"><a class="btn amber small blink" href="../resume.pdf">Resume</a></div>
   </div>
 </header>
 <main class="wrap post">
   <p class="eyebrow">Data engineering · Databricks · write-up</p>
   <h1 class="post-title">Healthcare lakehouse</h1>
   <p class="lead">A medallion lakehouse on synthetic EHR and FHIR data, built to answer the revenue-cycle and quality questions I report on at work.</p>
-  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code is not public; I am happy to walk through it in an interview.</p>
-  <ol class="post-flow" aria-label="Architecture"><li>Synthea</li><li>AWS S3</li><li>Auto Loader</li><li>Bronze</li><li>Silver</li><li>Gold</li><li>Analytics</li></ol>
-  <section class="post-section"><h2>Why I built it</h2><p>My reporting work starts from Clarity and Caboodle. I wanted to build the same kind of curated, governed analytics layer from raw clinical data myself, on a platform many health systems are moving toward.</p></section>
-  <section class="post-section"><h2>What I built</h2><ul><li>Synthetic Synthea EHR and FHIR data landed in AWS S3 and ingested with Databricks Auto Loader into a bronze layer.</li><li>PySpark transformations into silver patient, encounter and account-oriented structures, with data-quality checks between layers.</li><li>Gold tables and Spark SQL analytics for 30-day readmission, ED revisit, denial rate and A/R days.</li><li>Unity Catalog governance concepts applied to the layers: ownership, permissions and lineage.</li></ul></section>
-  <section class="post-section"><h2>What it shows</h2><p>The measures I build in Clarity SQL and Power BI, rebuilt from raw records, including the layer-by-layer checks that keep them trustworthy.</p></section>
+  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code for this one is not public; I am happy to walk through it in an interview, and the related project below is public.</p>
+  <figure class="arch" aria-label="Architecture"><figcaption>Architecture</figcaption><div class="arch-row"><div class="arch-col"><h3>Source</h3><ul><li>Synthea EHR and FHIR exports</li></ul></div><div class="arch-col"><h3>Landing</h3><ul><li>AWS S3 bucket, one folder per resource type</li></ul></div><div class="arch-col"><h3>Bronze</h3><ul><li>Auto Loader, files as delivered</li><li>source file and load time on every row</li></ul></div><div class="arch-col"><h3>Silver</h3><ul><li>patients</li><li>encounters</li><li>claims and accounts</li></ul></div><div class="arch-col"><h3>Gold</h3><ul><li>30-day readmission</li><li>ED revisit</li><li>denial rate, A/R days</li></ul></div></div><div class="arch-checks" aria-label="Checks between layers"><span></span><span></span><span>row counts in = out</span><span>keys unique, not null</span><span>measure ranges sane</span></div><p class="arch-note">Each arrow is a PySpark job; the amber boxes are the checks that run before the next layer reads the data.</p></figure>
+  <section class="post-section"><h2>Why I built it</h2><p>My reporting work starts from Clarity and Caboodle, where the curated layer already exists. I wanted to build that layer myself from raw clinical records, on a platform many health systems are moving toward, and see every decision a reporting team usually inherits.</p></section>
+  <section class="post-section"><h2>How the layers work</h2>
+    <h3>Bronze keeps what arrived</h3><p>Auto Loader picks up only new files from S3 and appends them unchanged, with the source file name and load time added. Nothing is cleaned here, so any number further down can be traced back to the file it came from.</p>
+    <h3>Silver makes it usable</h3><p>PySpark casts types, removes duplicate deliveries on each record's natural key, and conforms codes so that an encounter class or a claim status means the same thing in every row. Patients, encounters and the account-level view of claims become separate, tested tables.</p>
+    <h3>Gold answers questions</h3><p>Spark SQL builds one table per measure, at a stated grain, so a dashboard reads a finished answer rather than re-deriving it.</p>
+  </section>
+  <section class="post-section"><h2>How I defined the measures</h2>
+    <dl class="def">
+      <dt>30-day readmission</dt><dd>An inpatient discharge followed by another inpatient admission for the same patient within 30 days. Same-day transfers between facilities are treated as one stay, not a readmission.</dd>
+      <dt>ED revisit</dt><dd>An emergency visit followed by another emergency visit for the same patient within a short return window after discharge.</dd>
+      <dt>Denial rate</dt><dd>Denied claims divided by claims with a final payer decision in the period, so pending claims do not dilute it.</dd>
+      <dt>A/R days</dt><dd>Outstanding accounts receivable divided by average daily charges over a trailing period.</dd>
+    </dl>
+    <p>Writing these down first is the part I care about most: at work, two reports disagreeing is almost always two definitions, not two bugs.</p>
+  </section>
+  <section class="post-section"><h2>Checks between layers</h2><ul>
+    <li>Rows in equal rows out from bronze to silver, after the documented de-duplication.</li>
+    <li>Natural keys unique and not null in every silver table; every encounter points to a patient that exists.</li>
+    <li>Gold measures inside a plausible range before a dashboard can read them.</li></ul></section>
+  <section class="post-section"><h2>Governance</h2><p>Unity Catalog concepts applied to the layers: one schema per layer, analysts granted the gold schema only, identified data kept to bronze, and lineage used to show which source files feed a measure.</p></section>
+  <section class="post-section"><h2>What I would do differently</h2><p>Move the silver and gold jobs to a declarative Lakeflow pipeline with expectations, keep patient history as SCD Type 2 instead of overwriting it, and let a failing check stop the run instead of only reporting it. That is what the public project below does.</p></section>
+  <section class="post-section"><h2>Related public code</h2><div class="related"><p>bedside-to-billing is the public version of this pattern on Databricks: Lakeflow pipelines, Auto Loader, SCD Type 2, quarantine tables, a point-in-time payer join and an eight-check quality gate, with its latest run published.</p><p class="btns"><a class="btn teal" href="https://jagadish-stack-git.github.io/bedside-to-billing/" rel="noopener">Open bedside-to-billing</a><a class="btn ghost" href="https://github.com/jagadish-stack-git/bedside-to-billing" rel="noopener">Source on GitHub</a></p></div></section>
   <section class="post-section"><h2>Stack</h2><p class="chips"><span>Databricks</span><span>AWS S3</span><span>Auto Loader</span><span>PySpark</span><span>Spark SQL</span><span>Unity Catalog</span></p></section>
   <p class="post-back"><a class="btn ghost" href="../#work">← Back to all work</a><a class="btn teal" href="mailto:jagadishreddy0099@gmail.com">Ask me about it</a></p>
 </main>

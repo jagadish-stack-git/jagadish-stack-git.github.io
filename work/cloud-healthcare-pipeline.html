@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c72'/%3E%3Cpath d='M5 18h5l2.5-6 4 11 3-8 2 3H27' fill='none' stroke='%23f6c26b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=20261128b">
+<link rel="stylesheet" href="../site.css?v=20261128d">
 <script>try{var t=localStorage.getItem("jr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -24,18 +24,32 @@
       <span class="brand-text"><b>Jagadish Reddy</b><small>Epic BI · Healthcare Analytics</small></span>
     </a>
     <nav class="links" aria-label="Back"><a href="../#work">← All work</a></nav>
-    <div class="bar-tools"><a class="btn amber small" href="../resume.pdf">Résumé</a></div>
+    <div class="bar-tools"><a class="btn amber small blink" href="../resume.pdf">Resume</a></div>
   </div>
 </header>
 <main class="wrap post">
   <p class="eyebrow">Data engineering · Azure Data Factory · write-up</p>
   <h1 class="post-title">Cloud healthcare data pipeline</h1>
   <p class="lead">A parameterized pipeline that moves synthetic healthcare data from S3 into Snowflake and refuses to publish what fails its checks.</p>
-  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code is not public; I am happy to walk through it in an interview.</p>
-  <ol class="post-flow" aria-label="Architecture"><li>AWS S3</li><li>Azure Data Factory</li><li>Snowflake</li><li>Python checks</li><li>Reporting tables</li></ol>
-  <section class="post-section"><h2>Why I built it</h2><p>At work I maintain SSIS packages and reconcile loads against the source. This project applies the same discipline in a cloud stack: parameterized loads, retries, and validation before publish.</p></section>
-  <section class="post-section"><h2>What I built</h2><ul><li>A parameterized Azure Data Factory pipeline ingesting synthetic healthcare files from AWS S3 into Snowflake.</li><li>Retry and failure handling so a transient error does not leave a half-loaded table.</li><li>Python (pandas) validation of row counts, duplicates and null keys before data moves downstream.</li><li>Encounters and claims modelled into star-schema reporting tables.</li></ul></section>
-  <section class="post-section"><h2>What it shows</h2><p>The reconciliation habit from Humana and AdventHealth, built into the pipeline itself rather than checked by hand afterwards.</p></section>
+  <p class="post-note">A hands-on project on synthetic (Synthea) data, built in my own time and separate from my employment. The platforms here are project work, not technologies I used in production at AdventHealth, Humana or Accenture. The code for this one is not public; I am happy to walk through it in an interview, and the related project below is public.</p>
+  <figure class="arch" aria-label="Architecture"><figcaption>Architecture</figcaption><div class="arch-row"><div class="arch-col"><h3>Source</h3><ul><li>synthetic healthcare files in AWS S3</li></ul></div><div class="arch-col"><h3>Orchestration</h3><ul><li>one parameterized Azure Data Factory pipeline</li><li>a config list drives every table</li></ul></div><div class="arch-col"><h3>Staging</h3><ul><li>Snowflake staging tables, loaded fresh each run</li></ul></div><div class="arch-col"><h3>Validation</h3><ul><li>Python (pandas) checks</li></ul></div><div class="arch-col"><h3>Reporting</h3><ul><li>star schema: encounters and claims facts, patient, provider and date dimensions</li></ul></div></div><div class="arch-checks" aria-label="Checks between layers"><span></span><span>retries on transient errors</span><span></span><span>counts, duplicates, null keys</span><span>publish only on pass</span></div><p class="arch-note">Reporting tables change only after validation passes, so a reader never sees a half-loaded day.</p></figure>
+  <section class="post-section"><h2>Why I built it</h2><p>At work I maintain SSIS packages and reconcile loads against the source by hand. This project builds the same discipline into a cloud stack: parameterized loads, retries, and validation that blocks publishing instead of reporting a problem afterwards.</p></section>
+  <section class="post-section"><h2>How it is parameterized</h2><p>Instead of one pipeline per table, a single Data Factory pipeline loops over a small configuration list. Each entry names the source folder, the target table, its business key and its load type. Adding a feed means adding a line, not copying a pipeline, and every feed gets the same retries and checks.</p></section>
+  <section class="post-section"><h2>What happens when something fails</h2><ul>
+    <li><b>Transient errors</b> (a timeout, a throttled request) are retried with a wait between attempts.</li>
+    <li><b>Data errors</b> stop at staging. The reporting tables keep yesterday's good data, and the run is marked failed with the reason.</li>
+    <li><b>Re-runs</b> are safe: staging is rebuilt each time, so running a failed day again does not duplicate rows.</li></ul></section>
+  <section class="post-section"><h2>The checks before publish</h2>
+    <dl class="def">
+      <dt>Row counts</dt><dd>Rows read from the source file equal rows landed in staging.</dd>
+      <dt>Duplicates</dt><dd>No business key appears twice in a load.</dd>
+      <dt>Null keys</dt><dd>No row is missing the keys the star schema joins on.</dd>
+    </dl>
+    <p>The same three questions I ask when reconciling a load at work, asked by the pipeline every time.</p>
+  </section>
+  <section class="post-section"><h2>The model</h2><p>Encounters and claims become fact tables at one row per encounter and one row per claim line, joined to patient, provider and date dimensions. Stating the grain up front is what keeps a count of encounters from quietly becoming a count of claim lines.</p></section>
+  <section class="post-section"><h2>What I would do differently</h2><p>Move the transformations into dbt so the tests live next to the models, and switch the daily full reload to an incremental load for the large tables.</p></section>
+  <section class="post-section"><h2>Related public code</h2><div class="related"><p>carelake is public and applies the same idea: every row is validated at the door, failures are kept with their reasons instead of disappearing, and the lake ships to Azure Data Lake Storage.</p><p class="btns"><a class="btn teal" href="https://jagadish-stack-git.github.io/carelake/" rel="noopener">Open carelake</a><a class="btn ghost" href="https://github.com/jagadish-stack-git/carelake" rel="noopener">Source on GitHub</a></p></div></section>
   <section class="post-section"><h2>Stack</h2><p class="chips"><span>Azure Data Factory</span><span>Snowflake</span><span>AWS S3</span><span>Python</span><span>pandas</span></p></section>
   <p class="post-back"><a class="btn ghost" href="../#work">← Back to all work</a><a class="btn teal" href="mailto:jagadishreddy0099@gmail.com">Ask me about it</a></p>
 </main>
